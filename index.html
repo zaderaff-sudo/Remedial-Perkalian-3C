@@ -15,7 +15,7 @@
       --bg-cream: #FFF7E6;
       --bg-dot: #F6E4C1;
       --card: #FFFFFF;
-      --wood-light: #E8B87D;
+      --wood-light: #EBBF86;
       --wood-mid: #D49B59;
       --wood-dark: #A66E33;
       --wood-border: #8B5723;
@@ -30,13 +30,17 @@
       --blue-soft: #DBEAFE;
       --blue-text: #1D4ED8;
 
+      --purple: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --purple-soft: #EDE9FE;
+      --purple-text: #5B21B6;
+
       --green: #22C55E;
       --green-dark: #15803D;
       --green-soft: #DCFCE7;
       --green-text: #166534;
 
       --red: #EF4444;
-      --red-dark: #B91C1C;
       --gold: #F59E0B;
       --gold-dark: #B45309;
 
@@ -52,10 +56,15 @@
       user-select: none;
     }
 
+    /* KRITIS ANDROID: Pastikan scroll vertikal selalu lancar dan tidak pernah terkunci */
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100dvh;
+      height: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
       font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background-color: var(--bg-cream);
@@ -64,8 +73,6 @@
         radial-gradient(var(--bg-dot) 2px, var(--bg-cream) 2px);
       background-size: 28px 28px;
       background-position: 0 0, 14px 14px;
-      overflow-x: hidden;
-      overscroll-behavior: none;
     }
 
     h1, h2, h3, .font-display, .btn, .drag-card, .drop-slot, .coin-pill, .streak-pill, .rank-badge {
@@ -75,7 +82,7 @@
     /* ================= APP SHELL ================= */
     .app-shell {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1040px;
       min-height: 100dvh;
       margin: 0 auto;
       display: flex;
@@ -87,29 +94,28 @@
     .awning-wrap {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       width: 100%;
-      filter: drop-shadow(0 5px 6px rgba(110, 42, 16, 0.16));
+      filter: drop-shadow(0 4px 5px rgba(110, 42, 16, 0.14));
     }
 
     .awning-stripes {
-      height: 22px;
+      height: 16px;
       background: repeating-linear-gradient(
         90deg,
         #E53935 0px,
-        #E53935 34px,
-        #FFFDF5 34px,
-        #FFFDF5 68px
+        #E53935 30px,
+        #FFFDF5 30px,
+        #FFFDF5 60px
       );
-      position: relative;
     }
 
     .awning-scallops {
-      height: 14px;
+      height: 11px;
       width: 100%;
       background:
-        radial-gradient(circle at 17px 0, #C62828 16px, transparent 17px) 0 0 / 68px 14px repeat-x,
-        radial-gradient(circle at 51px 0, #EFE4CE 16px, transparent 17px) 0 0 / 68px 14px repeat-x;
+        radial-gradient(circle at 15px 0, #C62828 14px, transparent 15px) 0 0 / 60px 11px repeat-x,
+        radial-gradient(circle at 45px 0, #EFE4CE 14px, transparent 15px) 0 0 / 60px 11px repeat-x;
     }
 
     /* ================= TOP HEADER ================= */
@@ -117,71 +123,75 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
-      background: rgba(255, 253, 248, 0.94);
+      padding: 8px 12px;
+      background: rgba(255, 253, 248, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 3px solid var(--border);
-      gap: 10px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 16px;
       color: #A83E0A;
-      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #FFE082, #FFB300);
       border: 2px solid #F59E0B;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      box-shadow: 0 3px 0 #D97706;
+      font-size: 17px;
+      box-shadow: 0 2px 0 #D97706;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
     }
 
     .coin-pill {
       background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
-      border: 2.5px solid #F59E0B;
-      box-shadow: 0 3px 0 #D97706;
+      border: 2px solid #F59E0B;
+      box-shadow: 0 2px 0 #D97706;
       color: #92400E;
       font-weight: 700;
-      font-size: 14px;
-      padding: 5px 11px;
+      font-size: 13px;
+      padding: 4px 9px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
+      transition: transform 0.18s ease;
+    }
+
+    .coin-pill.bump {
+      transform: scale(1.18);
     }
 
     .streak-pill {
       background: linear-gradient(180deg, #FFEDD5 0%, #FED7AA 100%);
-      border: 2.5px solid #F97316;
-      box-shadow: 0 3px 0 #C2410C;
+      border: 2px solid #F97316;
+      box-shadow: 0 2px 0 #C2410C;
       color: #9A3412;
       font-weight: 700;
-      font-size: 13px;
-      padding: 5px 10px;
+      font-size: 12px;
+      padding: 4px 8px;
       border-radius: 999px;
       display: none;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       white-space: nowrap;
     }
 
@@ -192,31 +202,37 @@
 
     .icon-btn {
       background: #FFFFFF;
-      border: 2.5px solid var(--border);
-      box-shadow: 0 3px 0 #DEC6A4;
-      border-radius: 12px;
-      width: 38px;
-      height: 38px;
+      border: 2px solid var(--border);
+      box-shadow: 0 2px 0 #DEC6A4;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 15px;
       cursor: pointer;
       transition: transform 0.08s ease;
+      padding: 0;
+    }
+
+    .icon-btn.off {
+      opacity: 0.55;
+      background: #F5EFE6;
     }
 
     .icon-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #DEC6A4;
+      box-shadow: none;
     }
 
     /* ================= BUNTING DECORATION ================= */
     .bunting-strip {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      padding: 0 16px;
+      gap: 10px;
+      padding: 0 12px;
       overflow: hidden;
-      height: 16px;
+      height: 12px;
       pointer-events: none;
       opacity: 0.85;
     }
@@ -224,9 +240,9 @@
     .flag {
       width: 0;
       height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 14px solid #F59E0B;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 11px solid #F59E0B;
       flex-shrink: 0;
     }
     .flag:nth-child(4n+1) { border-top-color: #EF4444; }
@@ -238,13 +254,14 @@
     .screen {
       display: none;
       flex: 1;
-      padding: 12px 16px 24px;
+      /* Padding bawah lega agar tidak pernah terpotong di Chrome Android */
+      padding: 10px 12px 64px;
       width: 100%;
     }
 
     .screen.active {
       display: block;
-      animation: fadeSlide 0.25s ease;
+      animation: fadeSlide 0.24s ease;
     }
 
     @keyframes fadeSlide {
@@ -255,14 +272,14 @@
     .split-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
       align-items: start;
     }
 
     .col-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
 
     .centered-wrap {
@@ -270,35 +287,35 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* ================= CARDS ================= */
     .card {
       background: var(--card);
       border: 3px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 6px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 5px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
     }
 
     /* ================= CHUNKY 3D GAME BUTTONS ================= */
     .btn {
       width: 100%;
       border: none;
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: 17px;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
     .btn::after {
@@ -309,7 +326,7 @@
       right: 10px;
       height: 36%;
       background: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0));
-      border-radius: 12px;
+      border-radius: 10px;
       pointer-events: none;
     }
 
@@ -338,6 +355,13 @@
     }
     .btn-blue:active { box-shadow: 0 1px 0 var(--blue-dark); }
 
+    .btn-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+      color: #FFF;
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+    .btn-purple:active { box-shadow: 0 1px 0 var(--purple-dark); }
+
     .btn-outline {
       background: #FFFDF9;
       color: var(--text);
@@ -347,7 +371,7 @@
     .btn-outline:active { box-shadow: 0 1px 0 #DEC6A4; }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.52;
       pointer-events: none;
     }
 
@@ -355,7 +379,6 @@
     .hero-card {
       background: linear-gradient(180deg, #FFF3D1 0%, #FFFFFF 65%);
       text-align: center;
-      position: relative;
     }
 
     .hero-badge {
@@ -363,17 +386,17 @@
       background: #FFE4B5;
       color: #9A3412;
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11.5px;
       padding: 4px 12px;
       border-radius: 999px;
       border: 2px solid #FDBA74;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-emojis {
-      font-size: 48px;
+      font-size: 40px;
       line-height: 1.1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       animation: floatGentle 2.8s ease-in-out infinite;
     }
 
@@ -384,24 +407,43 @@
 
     .hero-card h1 {
       margin: 0;
-      font-size: 26px;
+      font-size: 24px;
       color: #9A3412;
       line-height: 1.15;
     }
 
     .hero-card p {
-      margin: 8px 0 0;
-      font-size: 14px;
+      margin: 6px 0 0;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.45;
       font-weight: 700;
     }
+
+    .lapak-chips {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .lapak-chip {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid;
+    }
+    .chip-mul { background: #DBEAFE; color: #1D4ED8; border-color: #93C5FD; }
+    .chip-div { background: #EDE9FE; color: #5B21B6; border-color: #C4B5FD; }
+    .chip-frac { background: #FFEDD5; color: #C2410C; border-color: #FDBA74; }
 
     .input-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 14px;
+      gap: 5px;
+      margin-top: 12px;
       text-align: left;
     }
 
@@ -413,8 +455,8 @@
 
     .name-input {
       width: 100%;
-      padding: 13px 15px;
-      border-radius: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
       border: 3px solid #FDBA74;
       font-size: 16px;
       font-weight: 800;
@@ -423,12 +465,11 @@
       background: #FFFFFF;
       user-select: text;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .name-input:focus {
       border-color: var(--orange);
-      box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.18);
+      box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.16);
     }
 
     .player-banner {
@@ -437,9 +478,9 @@
       justify-content: space-between;
       background: #FFF7ED;
       border: 2.5px dashed #FB923C;
-      border-radius: 16px;
-      padding: 11px 14px;
-      margin-top: 12px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
       text-align: left;
       gap: 10px;
     }
@@ -450,7 +491,7 @@
       color: var(--blue-text);
       font-weight: 800;
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
@@ -460,9 +501,9 @@
     .goal-card {
       background: #FFFDF7;
       border: 2.5px solid #FDE68A;
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-top: 12px;
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-top: 10px;
       text-align: left;
     }
 
@@ -470,16 +511,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
       color: #92400E;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       gap: 8px;
     }
 
     .goal-track {
       width: 100%;
-      height: 14px;
+      height: 13px;
       background: #F3E5CA;
       border-radius: 999px;
       overflow: hidden;
@@ -499,22 +540,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       gap: 8px;
     }
 
     .lb-header h3 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       color: #9A3412;
     }
 
     .target-pill {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       background: var(--green-soft);
       color: var(--green-text);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 2px solid #86EFAC;
     }
@@ -522,18 +563,18 @@
     .lb-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .lb-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 14px;
+      padding: 8px 11px;
+      border-radius: 13px;
       background: #FAF3E6;
       border: 2px solid transparent;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
     }
 
@@ -547,7 +588,7 @@
       background: linear-gradient(90deg, #E0F2FE 0%, #BAE6FD 100%);
       border-color: #0284C7;
       color: #0C4A6E;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.16);
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.15);
     }
 
     .lb-row.target-slot {
@@ -558,18 +599,18 @@
     .lb-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
 
     .rank-badge {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #E8D9C0;
       color: #5C4735;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -592,17 +633,17 @@
       margin-left: 8px;
     }
 
-    /* ================= PLAY SCREEN ================= */
+    /* ================= PLAY SCREEN (COMPACT DI HP) ================= */
     .play-topbar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 9px;
     }
 
     .round-track {
       flex: 1;
-      height: 15px;
+      height: 13px;
       background: #EBD8BA;
       border-radius: 999px;
       overflow: hidden;
@@ -619,11 +660,11 @@
 
     .round-badge {
       font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       background: #FFF;
       border: 2px solid var(--border);
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       color: #7C2D12;
       white-space: nowrap;
@@ -632,25 +673,30 @@
     /* Customer Dialog */
     .customer-card {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-start;
       background: #FFFFFF;
       border: 3px solid var(--border);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 5px 0 rgba(212, 184, 146, 0.5);
+      border-radius: 18px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 0 rgba(212, 184, 146, 0.5);
+      position: relative;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
     }
 
     .avatar-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
       background: linear-gradient(135deg, #FFEDD5, #FDE68A);
-      border: 3px solid #FB923C;
+      border: 2.5px solid #FB923C;
       display: grid;
       place-items: center;
-      font-size: 34px;
-      flex-shrink: 0;
+      font-size: 29px;
       box-shadow: 0 3px 0 #EA580C;
     }
 
@@ -658,9 +704,28 @@
       animation: avatarBounce 0.55s ease;
     }
 
+    .avatar-sparkle {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 18px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .avatar-sparkle.show {
+      animation: sparklePop 0.8s ease;
+    }
+
+    @keyframes sparklePop {
+      0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+      40% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+      100% { opacity: 0; transform: scale(0.9) translateY(-10px); }
+    }
+
     @keyframes avatarBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      35% { transform: translateY(-10px) scale(1.1); }
+      35% { transform: translateY(-9px) scale(1.1); }
       70% { transform: translateY(0) scale(0.96); }
     }
 
@@ -673,17 +738,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 4px;
       flex-wrap: wrap;
     }
 
     .customer-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       color: #9A3412;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .speak-btn {
@@ -692,8 +757,8 @@
       border: 2px solid #38BDF8;
       box-shadow: 0 2px 0 #0284C7;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 3px 10px;
+      font-size: 11.5px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -708,8 +773,8 @@
 
     .story-text {
       margin: 0;
-      font-size: 15.5px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      line-height: 1.48;
       font-weight: 800;
       color: var(--text);
     }
@@ -717,8 +782,8 @@
     .hl-blue {
       background: var(--blue-soft);
       color: var(--blue-text);
-      padding: 1px 7px;
-      border-radius: 8px;
+      padding: 1px 6px;
+      border-radius: 7px;
       font-weight: 900;
       border: 1.5px solid #93C5FD;
       white-space: nowrap;
@@ -727,8 +792,8 @@
     .hl-orange {
       background: var(--orange-soft);
       color: var(--orange-text);
-      padding: 1px 7px;
-      border-radius: 8px;
+      padding: 1px 6px;
+      border-radius: 7px;
       font-weight: 900;
       border: 1.5px solid #FDBA74;
       white-space: nowrap;
@@ -746,65 +811,105 @@
           transparent 18px
         ),
         linear-gradient(180deg, #F2C994 0%, #E1AB6B 100%);
-      border: 4px solid var(--wood-border);
-      border-radius: 22px;
-      padding: 14px;
-      min-height: 165px;
+      border: 3.5px solid var(--wood-border);
+      border-radius: 18px;
+      padding: 11px;
+      min-height: 132px;
       box-shadow:
-        inset 0 4px 0 rgba(255, 255, 255, 0.35),
-        0 7px 0 var(--wood-dark),
+        inset 0 3px 0 rgba(255, 255, 255, 0.35),
+        0 6px 0 var(--wood-dark),
         var(--shadow-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       text-align: center;
-      position: relative;
     }
 
     .wood-sign {
       background: #7C4A1D;
       color: #FFF8EB;
       font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
       border: 2px solid #FDE68A;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.18);
     }
 
     .groups-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 9px;
+      gap: 7px;
       width: 100%;
     }
 
     .group-bag {
       background: #FFFDF9;
       border: 2.5px solid #60A5FA;
-      border-radius: 14px;
-      padding: 7px 9px;
-      min-width: 74px;
-      box-shadow: 0 4px 0 #93C5FD;
+      border-radius: 12px;
+      padding: 5px 7px;
+      min-width: 66px;
+      box-shadow: 0 3px 0 #93C5FD;
       animation: popBounce 0.25s ease;
     }
 
+    .group-bag.div-bag {
+      border-color: #A78BFA;
+      box-shadow: 0 3px 0 #C4B5FD;
+    }
+
     .group-bag-label {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
       color: #1D4ED8;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       text-transform: capitalize;
     }
 
+    .group-bag.div-bag .group-bag-label {
+      color: #5B21B6;
+    }
+
     .group-items {
-      font-size: 20px;
-      line-height: 1.25;
+      font-size: 17px;
+      line-height: 1.2;
       letter-spacing: 1px;
+      min-height: 22px;
+    }
+
+    /* Keranjang Stok Pembagian */
+    .stock-basket {
+      background: rgba(255, 253, 246, 0.92);
+      border: 2.5px dashed #B45309;
+      border-radius: 14px;
+      padding: 8px 10px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .stock-header {
+      font-size: 12px;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+
+    .stock-items {
+      font-size: 17px;
+      line-height: 1.3;
+      letter-spacing: 1px;
+      word-break: break-all;
+    }
+
+    .share-action-btn {
+      width: auto;
+      padding: 9px 16px;
+      font-size: 14px;
+      border-radius: 13px;
     }
 
     @keyframes popBounce {
@@ -815,10 +920,10 @@
 
     /* Fraction SVG & 3D Bar */
     .fraction-svg {
-      width: 190px;
-      height: 190px;
+      width: 168px;
+      height: 168px;
       overflow: visible;
-      filter: drop-shadow(0 6px 8px rgba(82, 43, 12, 0.22));
+      filter: drop-shadow(0 5px 7px rgba(82, 43, 12, 0.22));
     }
 
     .pie-slice {
@@ -826,34 +931,30 @@
       cursor: pointer;
     }
 
-    .pie-slice:hover {
-      filter: brightness(1.06);
-    }
-
     .bar-wrap {
       display: flex;
       flex-wrap: nowrap;
-      gap: 5px;
-      padding: 10px;
+      gap: 4px;
+      padding: 8px;
       background: linear-gradient(180deg, #5C3A21 0%, #3E2411 100%);
       border: 3px solid #2A170A;
-      border-radius: 16px;
+      border-radius: 14px;
       width: 100%;
-      max-width: 380px;
+      max-width: 350px;
       justify-content: center;
-      box-shadow: 0 5px 0 rgba(42, 23, 10, 0.35);
+      box-shadow: 0 4px 0 rgba(42, 23, 10, 0.35);
     }
 
     .bar-piece {
       flex: 1;
-      height: 62px;
-      border-radius: 10px;
+      height: 54px;
+      border-radius: 9px;
       background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
-      border: 2.5px solid #78350F;
-      box-shadow: inset 0 3px 0 rgba(255,255,255,0.3), 0 4px 0 #5C2808;
+      border: 2px solid #78350F;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 3px 0 #5C2808;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 18px;
       cursor: pointer;
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
     }
@@ -861,32 +962,30 @@
     .bar-piece.picked {
       background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
       border-color: #14532D;
-      box-shadow: inset 0 3px 0 rgba(255,255,255,0.4), 0 6px 10px rgba(0,0,0,0.22);
-      transform: translateY(-8px) scale(1.03);
+      transform: translateY(-7px) scale(1.03);
     }
 
     .picked-counter {
       font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #14532D;
       background: #DCFCE7;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       border: 2px solid #4ADE80;
-      box-shadow: 0 2px 0 rgba(20, 83, 45, 0.18);
     }
 
     /* ================= CASH REGISTER WORKSPACE ================= */
     .workspace-card {
       background: #FFFFFF;
       border: 3px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 6px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: 0 5px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .workspace-card.shake {
@@ -907,8 +1006,8 @@
       color: #9A3412;
       border: 2px solid #FDBA74;
       border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 12.5px;
+      padding: 3px 13px;
+      font-size: 12px;
       font-weight: 900;
       text-align: center;
     }
@@ -917,37 +1016,38 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: nowrap;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .slot-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .slot-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     .slot-label.blue { color: var(--blue-text); }
     .slot-label.orange { color: var(--orange-text); }
+    .slot-label.purple { color: var(--purple-text); }
     .slot-label.green { color: var(--green-text); }
 
     .drop-slot {
-      width: 72px;
-      height: 62px;
-      border-radius: 16px;
+      width: 68px;
+      height: 56px;
+      border-radius: 14px;
       border: 3px dashed #CBD5E1;
       background: #F8FAFC;
       display: grid;
       place-items: center;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -956,6 +1056,7 @@
 
     .drop-slot.blue-slot { border-color: #60A5FA; background: #EFF6FF; }
     .drop-slot.orange-slot { border-color: #FB923C; background: #FFF7ED; }
+    .drop-slot.purple-slot { border-color: #A78BFA; background: #F5F3FF; }
     .drop-slot.green-slot { border-color: #4ADE80; background: #F0FDF4; }
 
     .drop-slot.active-hover {
@@ -967,7 +1068,7 @@
     .drop-slot.filled {
       border-style: solid;
       background: #FFFFFF;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
     }
 
     .drop-slot.locked {
@@ -979,10 +1080,10 @@
 
     .op-symbol {
       font-family: 'Fredoka', sans-serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #9A3412;
-      margin-top: 18px;
+      margin-top: 15px;
     }
 
     /* Fraction Nota */
@@ -990,19 +1091,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 4px 0;
+      gap: 6px;
     }
 
     .frac-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .frac-line {
-      width: 120px;
-      height: 6px;
+      width: 112px;
+      height: 5px;
       background: #332419;
       border-radius: 99px;
     }
@@ -1010,7 +1110,7 @@
     /* Draggable Number Tiles */
     .tray-hint {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 800;
     }
@@ -1018,21 +1118,22 @@
     .card-tray {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
+    /* KRITIS ANDROID: touch-action: none HANYA di .drag-card, BUKAN di container */
     .drag-card {
-      width: 68px;
-      height: 60px;
-      border-radius: 16px;
+      width: 64px;
+      height: 56px;
+      border-radius: 15px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FFE8CC 100%);
       border: 3px solid #FB923C;
-      box-shadow: 0 5px 0 #EA580C;
+      box-shadow: 0 4px 0 #EA580C;
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       color: #9A3412;
       cursor: grab;
@@ -1048,9 +1149,9 @@
       position: fixed;
       z-index: 9999;
       pointer-events: none;
-      width: 72px;
-      height: 64px;
-      border-radius: 16px;
+      width: 68px;
+      height: 60px;
+      border-radius: 15px;
       background: linear-gradient(180deg, #FF922B 0%, #FF7A00 100%);
       color: #FFF;
       border: 3px solid #FFF;
@@ -1058,18 +1159,18 @@
       display: grid;
       place-items: center;
       font-family: 'Fredoka', sans-serif;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       transform: translate(-50%, -50%) scale(1.08);
     }
 
     /* Feedback Banner */
     .feedback {
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 13.5px;
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 13px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.42;
       display: none;
       text-align: center;
     }
@@ -1089,30 +1190,105 @@
       border: 2.5px solid #4ADE80;
     }
 
-    /* Floating Coin Animation */
-    .float-coin {
+    /* ================= ORDER COMPLETE STAMP TOAST & FLYING COINS ================= */
+    .order-toast {
       position: fixed;
-      z-index: 9998;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      z-index: 9990;
       pointer-events: none;
+      background: linear-gradient(180deg, #22C55E 0%, #15803D 100%);
+      color: #FFFFFF;
+      border: 4px solid #FEF08A;
+      border-radius: 22px;
+      padding: 12px 22px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(21, 128, 61, 0.4);
       font-family: 'Fredoka', sans-serif;
-      font-size: 26px;
+      opacity: 0;
+      animation: toastPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .order-toast-title {
+      font-size: 21px;
       font-weight: 700;
-      color: #D97706;
-      text-shadow: 0 2px 0 #FFF, 0 4px 10px rgba(0,0,0,0.2);
-      animation: coinFly 1.1s ease-out forwards;
+      letter-spacing: 0.4px;
     }
 
-    @keyframes coinFly {
-      0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
-      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
-      100% { opacity: 0; transform: translate(-50%, -95px) scale(1); }
+    .order-toast-sub {
+      font-size: 14px;
+      color: #FEF08A;
+      font-weight: 600;
+      margin-top: 2px;
     }
 
-    /* ================= SUMMARY SCREEN ================= */
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, -40%) scale(0.5) rotate(-6deg); }
+      20% { opacity: 1; transform: translate(-50%, -52%) scale(1.08) rotate(2deg); }
+      75% { opacity: 1; transform: translate(-50%, -52%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -68%) scale(0.92); }
+    }
+
+    .fly-coin {
+      position: fixed;
+      z-index: 9995;
+      pointer-events: none;
+      font-size: 24px;
+      left: 0;
+      top: 0;
+      will-change: transform, opacity;
+    }
+
+    /* ================= SUMMARY SCREEN (3 BINTANG & NAIK PERINGKAT) ================= */
     .summary-hero {
       text-align: center;
       background: linear-gradient(180deg, #DCFCE7 0%, #FFFFFF 65%);
       border-color: #86EFAC;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      min-height: 46px;
+    }
+
+    .star-item {
+      font-size: 38px;
+      opacity: 0.22;
+      filter: grayscale(1);
+      transform: scale(0.6);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .star-item.lit {
+      opacity: 1;
+      filter: grayscale(0) drop-shadow(0 4px 6px rgba(245, 158, 11, 0.45));
+      transform: scale(1.12);
+    }
+
+    .rankup-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #F59E0B, #FF7A00);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 6px auto 4px;
+      width: fit-content;
+      box-shadow: 0 3px 0 #B45309;
+      animation: popBounce 0.45s ease;
+    }
+
+    .rankup-badge.show {
+      display: inline-flex;
     }
 
     .earned-big {
@@ -1124,23 +1300,56 @@
     }
 
     .goal-banner {
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 13.5px;
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 13px;
       font-weight: 900;
       text-align: center;
       border: 2.5px solid;
     }
 
-    /* ================= CERTIFICATE / STRUK LULUS (1 LAYAR HP) ================= */
+    /* ================= CERTIFICATE / STRUK LULUS (SHIMMER EMAS) ================= */
     .receipt-card {
       background: #FFFFFF;
       border: 3.5px dashed #16A34A;
       border-radius: 22px;
-      padding: 16px 14px;
+      padding: 15px 14px;
       text-align: center;
       position: relative;
-      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.16);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.18);
+    }
+
+    /* Efek kilau emas melintas */
+    .receipt-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(253, 224, 71, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-18deg);
+      animation: goldShimmer 3.2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes goldShimmer {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .trophy-glow {
+      font-size: 36px;
+      line-height: 1;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+      animation: floatGentle 2.2s ease-in-out infinite;
     }
 
     .receipt-stamp {
@@ -1149,23 +1358,23 @@
       color: #FFF;
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      font-size: 13px;
-      padding: 5px 15px;
+      font-size: 12.5px;
+      padding: 4px 14px;
       border-radius: 999px;
       letter-spacing: 0.6px;
       box-shadow: 0 3px 0 #15803D;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .receipt-title {
       margin: 2px 0 0;
-      font-size: 21px;
+      font-size: 20px;
       color: #14532D;
     }
 
     .receipt-sub {
-      margin: 2px 0 10px;
-      font-size: 12px;
+      margin: 2px 0 9px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 800;
     }
@@ -1173,74 +1382,81 @@
     .receipt-student-box {
       background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
       border: 2.5px solid #86EFAC;
-      border-radius: 16px;
-      padding: 10px;
-      margin-bottom: 10px;
+      border-radius: 15px;
+      padding: 9px;
+      margin-bottom: 9px;
     }
 
     .receipt-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: #0F172A;
       word-break: break-word;
     }
 
     .receipt-rank {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #B45309;
       margin-top: 2px;
     }
 
-    .receipt-stats {
+    .receipt-stats-top {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .receipt-stats-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
     }
 
     .stat-tile {
       background: #FAF4E8;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 6px;
+      border-radius: 12px;
+      padding: 7px 5px;
     }
 
     .stat-val {
       font-family: 'Fredoka', sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: #9A3412;
     }
 
     .stat-lbl {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--muted);
     }
 
     .receipt-meta {
       border-top: 2px dashed var(--border);
-      padding-top: 8px;
+      padding-top: 7px;
       font-size: 11.5px;
       color: var(--muted);
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .ss-banner {
-      margin-top: 10px;
+      margin-top: 9px;
       background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
       border: 2.5px solid #F59E0B;
-      border-radius: 14px;
-      padding: 9px 10px;
-      font-size: 12.5px;
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 12px;
       font-weight: 900;
       color: #92400E;
     }
 
-    /* ================= CUSTOM MODAL (Pengganti confirm/alert) ================= */
+    /* ================= CUSTOM MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1264,7 +1480,7 @@
       border-radius: 22px;
       padding: 20px 18px;
       width: 100%;
-      max-width: 380px;
+      max-width: 370px;
       text-align: center;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
     }
@@ -1289,8 +1505,8 @@
       gap: 10px;
     }
 
-    /* Confetti Canvas */
-    #confetti-canvas {
+    /* Confetti & Fireworks Canvas */
+    #fx-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -1299,21 +1515,27 @@
 
     /* ================= TABLET & DESKTOP SPLIT-SCREEN (>= 820px) ================= */
     @media (min-width: 820px) {
+      .awning-stripes { height: 22px; }
+      .awning-scallops { height: 14px; }
+
       .topbar {
-        padding: 12px 24px;
+        padding: 12px 22px;
         border-radius: 0 0 22px 22px;
         border-left: 3px solid var(--border);
         border-right: 3px solid var(--border);
       }
 
-      .brand { font-size: 21px; }
+      .brand { font-size: 20px; }
+      .brand-icon { width: 38px; height: 38px; font-size: 21px; }
+      .coin-pill { font-size: 15px; padding: 5px 13px; }
+      .icon-btn { width: 38px; height: 38px; font-size: 17px; }
 
       .screen {
-        padding: 18px 24px 32px;
+        padding: 16px 22px 48px;
       }
 
       .split-grid {
-        grid-template-columns: 1.05fr 0.95fr;
+        grid-template-columns: 1.04fr 0.96fr;
         gap: 20px;
         align-items: start;
       }
@@ -1325,35 +1547,33 @@
       }
 
       .wood-table {
-        min-height: 260px;
-        padding: 20px;
+        min-height: 250px;
+        padding: 18px;
       }
 
       .fraction-svg {
-        width: 220px;
-        height: 220px;
+        width: 210px;
+        height: 210px;
       }
 
-      .story-text {
-        font-size: 17px;
-      }
+      .story-text { font-size: 16.5px; }
 
       .drop-slot {
-        width: 80px;
-        height: 68px;
-        font-size: 28px;
+        width: 78px;
+        height: 64px;
+        font-size: 27px;
       }
 
       .drag-card {
-        width: 74px;
-        height: 64px;
-        font-size: 26px;
+        width: 72px;
+        height: 62px;
+        font-size: 25px;
       }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
 
   <div class="app-shell">
     <!-- Atap Kios Pasar 3D Bergelombang -->
@@ -1370,8 +1590,9 @@
       </div>
       <div class="hud-group">
         <div id="streak-pill" class="streak-pill">🔥 <span id="top-streak">0</span></div>
-        <div class="coin-pill">🪙 <span id="top-coins">0</span></div>
-        <button class="icon-btn" id="btn-mute" title="Suara">🔊</button>
+        <div id="coin-wallet" class="coin-pill">🪙 <span id="top-coins">0</span></div>
+        <button class="icon-btn" id="btn-bgm" title="Musik Pasar">🎵</button>
+        <button class="icon-btn" id="btn-sfx" title="Efek Suara">🔊</button>
         <button class="icon-btn" id="btn-home" title="Menu Utama">🏠</button>
       </div>
     </header>
@@ -1387,13 +1608,17 @@
     <!-- ================= SCREEN 1: HOME ================= -->
     <section id="screen-home" class="screen active">
       <div class="split-grid">
-        <!-- Kolom Kiri: Hero + Nama + Target + Tombol Mulai -->
         <div class="col-stack">
           <div class="card hero-card">
             <div class="hero-badge">🎯 MISI MATEMATIKA KELAS 3</div>
             <div class="hero-emojis">🧺🍎🍕🍩</div>
             <h1>Lapak Pasar Ceria!</h1>
-            <p>Layani pembeli dengan hitungan <b>Perkalian</b> & <b>Pecahan</b>. Kumpulkan koin sampai tembus <b>Peringkat #2</b> untuk membuka Struk Lulus!</p>
+            <p>Layani 6 pembeli tiap shift! Kumpulkan koin sampai tembus <b>Peringkat #2</b> untuk membuka <b>Struk Lulus</b>.</p>
+            <div class="lapak-chips">
+              <span class="lapak-chip chip-mul">✖️ Perkalian</span>
+              <span class="lapak-chip chip-div">➗ Pembagian</span>
+              <span class="lapak-chip chip-frac">🍕 Pecahan</span>
+            </div>
 
             <div id="name-entry-box" class="input-wrap">
               <label for="student-name">Nama Lengkap Kamu:</label>
@@ -1403,12 +1628,11 @@
             <div id="returning-player-box" class="player-banner" style="display:none;">
               <div>
                 <div style="font-size:11px;color:#9A3412;font-weight:900;">PEMILIK LAPAK:</div>
-                <div id="saved-name-text" style="font-size:17px;font-weight:900;"></div>
+                <div id="saved-name-text" style="font-size:16.5px;font-weight:900;"></div>
               </div>
               <button class="link-btn" id="btn-switch-user">Ganti Nama</button>
             </div>
 
-            <!-- Progress Bar Menuju Target Lulus -->
             <div class="goal-card">
               <div class="goal-top">
                 <span>🎯 Target Lulus (Peringkat #2)</span>
@@ -1424,7 +1648,6 @@
           <button class="btn btn-green" id="btn-view-cert" style="display:none;">🎓 Lihat Struk Lulus Remedial</button>
         </div>
 
-        <!-- Kolom Kanan: Papan Peringkat Pasar -->
         <div class="card">
           <div class="lb-header">
             <h3>🏆 Papan Peringkat Pasar</h3>
@@ -1441,14 +1664,17 @@
         <div class="round-track">
           <div id="round-progress" class="round-fill"></div>
         </div>
-        <div id="round-label" class="round-badge">Pembeli 1 / 5</div>
+        <div id="round-label" class="round-badge">Pembeli 1 / 6</div>
       </div>
 
       <div class="split-grid play-grid">
         <!-- Kolom Kiri: Dialog Pembeli + Meja Lapak Kayu -->
         <div class="col-stack">
           <div class="customer-card">
-            <div id="cust-avatar" class="avatar-box">👩🏻</div>
+            <div class="avatar-wrap">
+              <div id="cust-avatar" class="avatar-box">👩🏻</div>
+              <div id="avatar-sparkle" class="avatar-sparkle">✨</div>
+            </div>
             <div class="speech-body">
               <div class="customer-meta">
                 <span id="cust-name" class="customer-tag">Bu Rina</span>
@@ -1461,7 +1687,7 @@
           <div id="table-stage" class="wood-table"></div>
         </div>
 
-        <!-- Kolom Kanan: Mesin Kasir / Nota Kerja -->
+        <!-- Kolom Kanan: Mesin Kasir / Workspace -->
         <div class="col-stack">
           <div id="feedback-box" class="feedback"></div>
           <div id="workspace" class="workspace-card"></div>
@@ -1473,12 +1699,17 @@
     <section id="screen-summary" class="screen">
       <div class="centered-wrap">
         <div class="card summary-hero">
-          <div style="font-size:44px;line-height:1;">🎉</div>
-          <h2 style="margin:6px 0 0;color:#166534;">Shift Lapak Selesai!</h2>
+          <div class="stars-row" id="summary-stars">
+            <span class="star-item">⭐</span>
+            <span class="star-item">⭐</span>
+            <span class="star-item">⭐</span>
+          </div>
+          <h2 style="margin:2px 0 0;color:#166534;">Shift Lapak Selesai!</h2>
+          <div id="rankup-badge" class="rankup-badge">⬆️ NAIK PERINGKAT!</div>
           <div id="summary-earned" class="earned-big">+0 Koin</div>
-          <div id="summary-detail" style="font-size:13.5px;color:#57534E;font-weight:800;"></div>
+          <div id="summary-detail" style="font-size:13px;color:#57534E;font-weight:800;"></div>
 
-          <div class="goal-card" style="margin-top:12px;">
+          <div class="goal-card" style="margin-top:10px;">
             <div class="goal-top">
               <span>🎯 Progres Target Lulus (#2)</span>
               <span id="summary-goal-text">0 / 1.200 🪙</span>
@@ -1504,20 +1735,21 @@
       </div>
     </section>
 
-    <!-- ================= SCREEN 4: STRUK LULUS (1 LAYAR HP) ================= -->
+    <!-- ================= SCREEN 4: STRUK LULUS ================= -->
     <section id="screen-cert" class="screen">
       <div class="centered-wrap" style="max-width:440px;">
         <div class="receipt-card">
+          <div class="trophy-glow">🏆</div>
           <div class="receipt-stamp">✅ LULUS REMEDIAL</div>
           <h2 class="receipt-title">STRUK JURAGAN PASAR</h2>
-          <div class="receipt-sub">Matematika Soal Cerita — Perkalian & Pecahan</div>
+          <div class="receipt-sub">Matematika Soal Cerita — Perkalian, Pembagian & Pecahan</div>
 
           <div class="receipt-student-box">
             <div id="cert-student" class="receipt-name">-</div>
             <div id="cert-rank" class="receipt-rank">🥈 Peringkat #2 • 1.200 Koin</div>
           </div>
 
-          <div class="receipt-stats">
+          <div class="receipt-stats-top">
             <div class="stat-tile">
               <div id="cert-orders" class="stat-val">0</div>
               <div class="stat-lbl">Pesanan Selesai</div>
@@ -1526,13 +1758,20 @@
               <div id="cert-acc" class="stat-val">0%</div>
               <div class="stat-lbl">Akurasi Hitungan</div>
             </div>
+          </div>
+
+          <div class="receipt-stats-3">
             <div class="stat-tile">
               <div id="cert-mul" class="stat-val">0</div>
-              <div class="stat-lbl">Soal Perkalian</div>
+              <div class="stat-lbl">✖️ Perkalian</div>
+            </div>
+            <div class="stat-tile">
+              <div id="cert-div" class="stat-val">0</div>
+              <div class="stat-lbl">➗ Pembagian</div>
             </div>
             <div class="stat-tile">
               <div id="cert-frac" class="stat-val">0</div>
-              <div class="stat-lbl">Soal Pecahan</div>
+              <div class="stat-lbl">🍕 Pecahan</div>
             </div>
           </div>
 
@@ -1545,7 +1784,7 @@
     </section>
   </div>
 
-  <!-- Custom Modal (Ganti Nama Pemain - Tanpa confirm()) -->
+  <!-- Custom Modal (Ganti Nama Pemain) -->
   <div id="modal-switch" class="modal-backdrop">
     <div class="modal-box">
       <h3>🔄 Ganti Nama Pemain?</h3>
@@ -1559,31 +1798,27 @@
 
 <script>
 /* =========================================================
-   PENGATURAN GURU (Ubah di sini jika diperlukan)
+   PENGATURAN GURU & LEADERBOARD
 ========================================================= */
 const CONFIG = {
   teacherName: "Pak Daffa",
   bossLabel: "Pak Daffa (Bos Pasar) 👑",
   bossCoins: 9999,
   passCoins: 1200,
-  questionsPerRound: 5,
   storageKey: "juragan_pasar_3c_v2"
 };
 
 const BOTS = [
   { name: CONFIG.bossLabel, coins: CONFIG.bossCoins, isBoss: true },
   { name: "Bu Susi Bakso", coins: 1150 },
-  { name: "Mang Ujang Es", coins: 880 },
-  { name: "Mbak Ani Sayur", coins: 640 },
-  { name: "Kang Budi Gorengan", coins: 430 },
-  { name: "Ceu Kokom Kue", coins: 260 },
-  { name: "Bang Jali Buah", coins: 130 },
+  { name: "Mang Ujang Es", coins: 900 },
+  { name: "Mbak Ani Sayur", coins: 660 },
+  { name: "Kang Budi Gorengan", coins: 450 },
+  { name: "Ceu Kokom Kue", coins: 280 },
+  { name: "Bang Jali Buah", coins: 140 },
   { name: "Dik Rina Jajan", coins: 40 }
 ];
 
-/* =========================================================
-   BANK SOAL CERITA (12 PERKALIAN & 10 PECAHAN)
-========================================================= */
 const CUSTOMERS = [
   { name: "Bu Rina", avatar: "👩🏻" },
   { name: "Pak RT", avatar: "👨🏻" },
@@ -1594,54 +1829,109 @@ const CUSTOMERS = [
   { name: "Tante Mia", avatar: "👩🏻‍🦰" }
 ];
 
+/* =========================================================
+   BANK SOAL CERITA DETAIL (TOTAL 46 SOAL)
+   16 Perkalian + 16 Pembagian + 14 Pecahan
+========================================================= */
 const MUL_BANK = [
   { groups: 3, perGroup: 4, container: "kantong", item: "apel", emoji: "🍎",
-    story: 'Bang, saya beli <span class="hl-blue">3 kantong</span> apel ya. Setiap kantong isinya <span class="hl-orange">4 apel</span>.' },
+    story: 'Bang, saya beli <span class="hl-blue">3 kantong</span> apel merah ya. Setiap kantong isinya <span class="hl-orange">4 apel</span>.' },
   { groups: 4, perGroup: 3, container: "piring", item: "donat", emoji: "🍩",
-    story: 'Dek, tolong siapkan <span class="hl-blue">4 piring</span> donat. Di tiap piring isi <span class="hl-orange">3 donat</span> ya.' },
-  { groups: 2, perGroup: 5, container: "keranjang", item: "jeruk", emoji: "🍊",
-    story: 'Saya mau borong <span class="hl-blue">2 keranjang</span> jeruk manis. Satu keranjang ada <span class="hl-orange">5 jeruk</span>.' },
-  { groups: 5, perGroup: 2, container: "kotak", item: "kue", emoji: "🧁",
-    story: 'Buat acara arisan, saya pesan <span class="hl-blue">5 kotak</span> kue. Tiap kotak berisi <span class="hl-orange">2 kue</span>.' },
-  { groups: 3, perGroup: 5, container: "toples", item: "permen", emoji: "🍬",
-    story: 'Mau beli <span class="hl-blue">3 toples</span> permen dong. Setiap toples isinya <span class="hl-orange">5 permen</span>.' },
-  { groups: 4, perGroup: 4, container: "bungkus", item: "pisang", emoji: "🍌",
-    story: 'Tolong bungkuskan <span class="hl-blue">4 bungkus</span> pisang. Setiap bungkus berisi <span class="hl-orange">4 pisang</span>.' },
-  { groups: 2, perGroup: 6, container: "dus", item: "telur", emoji: "🥚",
-    story: 'Beli <span class="hl-blue">2 dus</span> telur ayam ya. Masing-masing dus isinya <span class="hl-orange">6 telur</span>.' },
-  { groups: 5, perGroup: 3, container: "mangkuk", item: "bakso", emoji: "🍡",
-    story: 'Pesan <span class="hl-blue">5 mangkuk</span> bakso ya! Setiap mangkuk dikasih <span class="hl-orange">3 butir</span> bakso.' },
-  { groups: 3, perGroup: 6, container: "keranjang", item: "stroberi", emoji: "🍓",
-    story: 'Anakku suka stroberi! Beli <span class="hl-blue">3 keranjang</span>, tiap keranjang isi <span class="hl-orange">6 stroberi</span>.' },
-  { groups: 4, perGroup: 5, container: "kotak", item: "cokelat", emoji: "🍫",
-    story: 'Saya butuh <span class="hl-blue">4 kotak</span> cokelat. Di dalam satu kotak ada <span class="hl-orange">5 cokelat</span>.' },
-  { groups: 6, perGroup: 2, container: "ikat", item: "wortel", emoji: "🥕",
-    story: 'Mau bikin sop nih! Beli <span class="hl-blue">6 ikat</span> wortel, setiap ikat isinya <span class="hl-orange">2 wortel</span>.' },
-  { groups: 5, perGroup: 4, container: "wadah", item: "anggur", emoji: "🍇",
-    story: 'Tolong <span class="hl-blue">5 wadah</span> buah anggur ya. Tiap wadah diisi <span class="hl-orange">4 tangkai</span> anggur.' }
+    story: 'Dek, tolong siapkan <span class="hl-blue">4 piring</span> donat cokelat. Di tiap piring isi <span class="hl-orange">3 donat</span> ya.' },
+  { groups: 2, perGroup: 5, container: "mika", item: "klepon", emoji: "🟢",
+    story: 'Mau jajan tradisional! Beli <span class="hl-blue">2 mika</span> kue klepon, satu mika berisi <span class="hl-orange">5 klepon</span>.' },
+  { groups: 5, perGroup: 2, container: "kotak", item: "lemper", emoji: "🍙",
+    story: 'Buat bekal piknik, saya pesan <span class="hl-blue">5 kotak</span> lemper ayam. Tiap kotak berisi <span class="hl-orange">2 lemper</span>.' },
+  { groups: 3, perGroup: 5, container: "bungkus", item: "risol", emoji: "🥟",
+    story: 'Gorengannya enak! Saya beli <span class="hl-blue">3 bungkus</span> risol mayo. Setiap bungkus isinya <span class="hl-orange">5 risol</span>.' },
+  { groups: 4, perGroup: 4, container: "dus", item: "telur", emoji: "🥚",
+    story: 'Tolong bungkuskan <span class="hl-blue">4 dus</span> telur ayam kampung. Setiap dus berisi <span class="hl-orange">4 telur</span>.' },
+  { groups: 2, perGroup: 6, container: "keranjang", item: "jeruk", emoji: "🍊",
+    story: 'Saya borong <span class="hl-blue">2 keranjang</span> jeruk medan manis. Masing-masing keranjang ada <span class="hl-orange">6 jeruk</span>.' },
+  { groups: 5, perGroup: 3, container: "sisir", item: "pisang", emoji: "🍌",
+    story: 'Pesan <span class="hl-blue">5 sisir</span> pisang raja ya! Setiap sisir ada <span class="hl-orange">3 pisang</span> yang besar.' },
+  { groups: 3, perGroup: 6, container: "toples", item: "permen", emoji: "🍬",
+    story: 'Buat hadiah ulang tahun, beli <span class="hl-blue">3 toples</span> permen. Tiap toples isinya <span class="hl-orange">6 permen</span>.' },
+  { groups: 4, perGroup: 5, container: "piring", item: "kue cucur", emoji: "🥞",
+    story: 'Saya mau <span class="hl-blue">4 piring</span> kue cucur gula merah. Di atas satu piring ada <span class="hl-orange">5 kue cucur</span>.' },
+  { groups: 6, perGroup: 2, container: "keranjang", item: "stroberi", emoji: "🍓",
+    story: 'Anakku suka stroberi segar! Beli <span class="hl-blue">6 keranjang</span>, tiap keranjang isi <span class="hl-orange">2 stroberi</span> jumbo.' },
+  { groups: 5, perGroup: 4, container: "kotak", item: "cokelat", emoji: "🍫",
+    story: 'Saya butuh <span class="hl-blue">5 kotak</span> cokelat kacang. Di dalam satu kotak ada <span class="hl-orange">4 cokelat</span>.' },
+  { groups: 3, perGroup: 7, container: "ikat", item: "wortel", emoji: "🥕",
+    story: 'Mau masak sop sayur nih! Beli <span class="hl-blue">3 ikat</span> wortel, setiap ikat isinya <span class="hl-orange">7 wortel</span>.' },
+  { groups: 4, perGroup: 6, container: "mangkuk", item: "bakso", emoji: "🍡",
+    story: 'Pesan <span class="hl-blue">4 mangkuk</span> bakso urat ya! Setiap mangkuk dikasih <span class="hl-orange">6 butir</span> bakso.' },
+  { groups: 2, perGroup: 8, container: "nampan", item: "pastel", emoji: "🥟",
+    story: 'Buat tamu di rumah, saya beli <span class="hl-blue">2 nampan</span> pastel sayur. Tiap nampan berisi <span class="hl-orange">8 pastel</span>.' },
+  { groups: 6, perGroup: 3, container: "wadah", item: "anggur", emoji: "🍇",
+    story: 'Tolong <span class="hl-blue">6 wadah</span> buah anggur ungu ya. Tiap wadah diisi <span class="hl-orange">3 tangkai</span> anggur.' }
+];
+
+const DIV_BANK = [
+  { total: 12, groups: 3, container: "kotak", item: "klepon", emoji: "🟢",
+    story: 'Bu Sari membeli <span class="hl-blue">12 kue klepon</span> untuk dibagi sama rata ke dalam <span class="hl-orange">3 kotak</span>. Setiap kotak berisi berapa klepon?' },
+  { total: 15, groups: 5, container: "kantong", item: "jeruk", emoji: "🍊",
+    story: 'Saya punya <span class="hl-blue">15 jeruk</span> manis. Tolong bagikan sama rata ke dalam <span class="hl-orange">5 kantong</span> plastik ya!' },
+  { total: 16, groups: 4, container: "piring", item: "donat", emoji: "🍩",
+    story: 'Ada <span class="hl-blue">16 donat</span> hangat. Tolong tata sama banyak ke atas <span class="hl-orange">4 piring</span> untuk anak-anak.' },
+  { total: 18, groups: 3, container: "keranjang", item: "apel", emoji: "🍎",
+    story: 'Pak RT borong <span class="hl-blue">18 apel</span> merah lalu dibagi adil ke dalam <span class="hl-orange">3 keranjang</span>. Berapa isi tiap keranjang?' },
+  { total: 20, groups: 4, container: "bungkus", item: "risol", emoji: "🥟",
+    story: 'Tolong bagikan <span class="hl-blue">20 risol</span> ini sama rata ke dalam <span class="hl-orange">4 bungkus</span> buat dibagikan ke tetangga.' },
+  { total: 24, groups: 6, container: "toples", item: "permen", emoji: "🍬",
+    story: 'Ada <span class="hl-blue">24 permen</span> warna-warni. Masukkan sama banyak ke dalam <span class="hl-orange">6 toples</span> kecil ya!' },
+  { total: 21, groups: 3, container: "wadah", item: "stroberi", emoji: "🍓",
+    story: 'Kak Dinda membeli <span class="hl-blue">21 stroberi</span> segar dan membaginya sama rata ke <span class="hl-orange">3 wadah</span>.' },
+  { total: 14, groups: 2, container: "kotak", item: "lemper", emoji: "🍙",
+    story: 'Saya pesan <span class="hl-blue">14 lemper</span> ayam. Tolong bagi sama rata ke dalam <span class="hl-orange">2 kotak</span> bekal.' },
+  { total: 18, groups: 6, container: "mangkuk", item: "bakso", emoji: "🍡",
+    story: 'Penjual menyiapkan <span class="hl-blue">18 butir</span> bakso untuk dibagi sama rata ke <span class="hl-orange">6 mangkuk</span> pembeli.' },
+  { total: 25, groups: 5, container: "kantong", item: "pisang", emoji: "🍌",
+    story: 'Ada <span class="hl-blue">25 pisang</span> ambon. Tolong masukkan sama banyak ke dalam <span class="hl-orange">5 kantong</span> belanja.' },
+  { total: 28, groups: 4, container: "dus", item: "telur", emoji: "🥚",
+    story: 'Peternak mengirim <span class="hl-blue">28 telur</span> ayam dan membaginya rata ke dalam <span class="hl-orange">4 dus</span> kardus.' },
+  { total: 30, groups: 5, container: "kotak", item: "cokelat", emoji: "🍫",
+    story: 'Ada <span class="hl-blue">30 cokelat</span> mini. Bagikan sama rata ke dalam <span class="hl-orange">5 kotak</span> kado ya Dek!' },
+  { total: 10, groups: 2, container: "piring", item: "pastel", emoji: "🥟",
+    story: 'Nenek beli <span class="hl-blue">10 pastel</span> renyah untuk dibagi sama rata ke atas <span class="hl-orange">2 piring</span> saji.' },
+  { total: 24, groups: 4, container: "keranjang", item: "wortel", emoji: "🥕",
+    story: 'Panen <span class="hl-blue">24 wortel</span> segar! Tolong bagi sama rata ke dalam <span class="hl-orange">4 keranjang</span> sayur.' },
+  { total: 16, groups: 2, container: "wadah", item: "anggur", emoji: "🍇",
+    story: 'Tante Mia membeli <span class="hl-blue">16 tangkai</span> anggur lalu membaginya adil ke dalam <span class="hl-orange">2 wadah</span>.' },
+  { total: 27, groups: 3, container: "piring", item: "kue cucur", emoji: "🥞",
+    story: 'Ada <span class="hl-blue">27 kue cucur</span> manis. Tolong susun sama rata ke atas <span class="hl-orange">3 piring</span> besar!' }
 ];
 
 const FRAC_BANK = [
   { total: 8, take: 3, shape: "pie", food: "Martabak Manis", color: "#F59E0B", crust: "#92400E", topping: "#78350F", emoji: "🥞",
-    story: 'Martabak ini dipotong jadi <span class="hl-blue">8 bagian</span> sama besar ya. Saya mau beli <span class="hl-orange">3 potong</span> aja.' },
+    story: 'Martabak manis ini dipotong jadi <span class="hl-blue">8 bagian</span> sama besar ya. Saya mau beli <span class="hl-orange">3 potong</span> aja.' },
   { total: 6, take: 2, shape: "pie", food: "Pizza Keju", color: "#FBBF24", crust: "#D97706", topping: "#DC2626", emoji: "🍕",
-    story: 'Pizzanya dipotong menjadi <span class="hl-blue">6 potong</span> rata. Tolong bungkuskan <span class="hl-orange">2 potong</span> buat saya.' },
-  { total: 4, take: 1, shape: "pie", food: "Kue Bolu Pandan", color: "#84CC16", crust: "#4D7C0F", topping: "#FEF08A", emoji: "🍰",
+    story: 'Pizza kejunya dipotong menjadi <span class="hl-blue">6 potong</span> rata. Tolong bungkuskan <span class="hl-orange">2 potong</span> buat saya.' },
+  { total: 4, take: 1, shape: "pie", food: "Bolu Pandan", color: "#84CC16", crust: "#4D7C0F", topping: "#FEF08A", emoji: "🍰",
     story: 'Kue bolu pandannya bagi jadi <span class="hl-blue">4 bagian</span> ya. Saya cuma mau beli <span class="hl-orange">1 bagian</span>.' },
-  { total: 8, take: 5, shape: "pie", food: "Pizza Sosis", color: "#FB923C", crust: "#C2410C", topping: "#B91C1C", emoji: "🍕",
-    story: 'Lagi ramai di rumah! Dari <span class="hl-blue">8 potong</span> pizza ini, saya mau beli <span class="hl-orange">5 potong</span> ya.' },
-  { total: 6, take: 4, shape: "pie", food: "Kue Tart Stroberi", color: "#F472B6", crust: "#BE185D", topping: "#FFF1F2", emoji: "🎂",
-    story: 'Kue tart ini sudah dibagi jadi <span class="hl-blue">6 potong</span>. Saya mau ambil <span class="hl-orange">4 potong</span> ya Dek.' },
+  { total: 8, take: 5, shape: "pie", food: "Terang Bulan", color: "#FACC15", crust: "#A16207", topping: "#713F12", emoji: "🥞",
+    story: 'Terang bulan cokelat ini ada <span class="hl-blue">8 potong</span>. Karena lagi ramai, saya mau beli <span class="hl-orange">5 potong</span> ya!' },
   { total: 4, take: 3, shape: "pie", food: "Semangka Segar", color: "#FB7185", crust: "#15803D", topping: "#1E293B", emoji: "🍉",
     story: 'Semangkanya dipotong jadi <span class="hl-blue">4 bagian</span> besar. Saya beli <span class="hl-orange">3 bagian</span> biar puas!' },
+  { total: 6, take: 4, shape: "pie", food: "Kue Tart", color: "#F472B6", crust: "#BE185D", topping: "#FFF1F2", emoji: "🎂",
+    story: 'Kue tart stroberi ini sudah dibagi jadi <span class="hl-blue">6 potong</span>. Saya mau ambil <span class="hl-orange">4 potong</span> ya Dek.' },
+  { total: 3, take: 2, shape: "pie", food: "Pizza Sosis", color: "#FB923C", crust: "#C2410C", topping: "#B91C1C", emoji: "🍕",
+    story: 'Pizza sosis mini ini dipotong menjadi <span class="hl-blue">3 bagian</span> sama besar. Saya beli <span class="hl-orange">2 bagian</span> ya.' },
+  { total: 2, take: 1, shape: "pie", food: "Bika Ambon", color: "#EAB308", crust: "#854D0E", topping: "#FEF9C3", emoji: "🥮",
+    story: 'Bika ambon harum ini dibelah menjadi <span class="hl-blue">2 bagian</span> sama rata. Saya beli <span class="hl-orange">1 bagian</span> saja.' },
   { total: 5, take: 2, shape: "bar", food: "Cokelat Batang", emoji: "🍫",
     story: 'Cokelat batangan ini dibagi jadi <span class="hl-blue">5 kotak</span> sama besar. Saya mau beli <span class="hl-orange">2 kotak</span> ya.' },
   { total: 6, take: 5, shape: "bar", food: "Kue Lapis", emoji: "🍮",
     story: 'Kue lapisnya dipotong jadi <span class="hl-blue">6 bagian</span>. Tolong bungkuskan <span class="hl-orange">5 bagian</span> buat oleh-oleh.' },
   { total: 4, take: 2, shape: "bar", food: "Roti Bakar", emoji: "🥪",
     story: 'Roti bakarnya dipotong jadi <span class="hl-blue">4 potong</span> ya. Saya mau beli <span class="hl-orange">2 potong</span> dulu.' },
-  { total: 8, take: 4, shape: "bar", food: "Cokelat Kacang", emoji: "🍫",
-    story: 'Satu papan cokelat ini ada <span class="hl-blue">8 kotak</span>. Saya mau beli <span class="hl-orange">4 kotak</span> saja.' }
+  { total: 3, take: 1, shape: "bar", food: "Puding Kotak", emoji: "🍮",
+    story: 'Puding cokelat ini dipotong menjadi <span class="hl-blue">3 potong</span> sama besar. Saya mau beli <span class="hl-orange">1 potong</span>.' },
+  { total: 8, take: 4, shape: "bar", food: "Tahu Potong", emoji: "🟨",
+    story: 'Satu papan tahu sutra ini dipotong jadi <span class="hl-blue">8 kotak</span>. Saya mau beli <span class="hl-orange">4 kotak</span> saja.' },
+  { total: 5, take: 3, shape: "bar", food: "Agar-Agar", emoji: "🟥",
+    story: 'Agar-agar merah ini dibagi menjadi <span class="hl-blue">5 potong</span> rata. Tolong bungkuskan <span class="hl-orange">3 potong</span> ya!' }
 ];
 
 /* =========================================================
@@ -1652,11 +1942,13 @@ let state = {
   coins: 0,
   totalOrders: 0,
   mulSolved: 0,
+  divSolved: 0,
   fracSolved: 0,
   totalChecks: 0,
   correctChecks: 0,
   passedAt: null,
-  muted: false,
+  bgmOn: true,
+  sfxOn: true,
   streak: 0
 };
 
@@ -1664,10 +1956,14 @@ let round = {
   questions: [],
   idx: 0,
   earned: 0,
+  perfectCount: 0,
+  rankBefore: 9,
   mistakesOnCurrent: 0,
   step: 1,
   slots: {},
-  pickedIndices: new Set()
+  pickedIndices: new Set(),
+  divStock: 0,
+  divPerBag: 0
 };
 
 function loadState() {
@@ -1684,53 +1980,140 @@ function saveState() {
 }
 
 /* =========================================================
-   WEB AUDIO SYNTH (SFX Tanpa File Eksternal) & TTS
+   MESIN AUDIO (BACKSOUND MARIMBA PASAR + SFX + TTS)
 ========================================================= */
 let audioCtx = null;
-function playTone(type) {
-  if (state.muted) return;
+let bgmTimer = null;
+let bgmStep = 0;
+let bgmDucked = false;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+// Melodi pentatonis ceria bergaya marimba/kalimba pasar
+const BGM_MELODY = [
+  523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33,
+  523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0
+];
+const BGM_BASS = [
+  261.63, 0, 196.00, 0, 220.00, 0, 196.00, 0,
+  261.63, 0, 196.00, 0, 196.00, 0, 261.63, 0
+];
+
+function startBGM() {
+  if (!state.bgmOn || bgmTimer) return;
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    ensureAudio();
+    bgmTimer = setInterval(() => {
+      if (!state.bgmOn || !audioCtx || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime;
+      const volScale = bgmDucked ? 0.25 : 1;
+
+      const note = BGM_MELODY[bgmStep % BGM_MELODY.length];
+      if (note > 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(note, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.036 * volScale, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+
+      const bass = BGM_BASS[bgmStep % BGM_BASS.length];
+      if (bass > 0) {
+        const bOsc = audioCtx.createOscillator();
+        const bGain = audioCtx.createGain();
+        bOsc.type = "triangle";
+        bOsc.frequency.setValueAtTime(bass, now);
+        bGain.gain.setValueAtTime(0.024 * volScale, now);
+        bGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+        bOsc.connect(bGain);
+        bGain.connect(audioCtx.destination);
+        bOsc.start(now);
+        bOsc.stop(now + 0.3);
+      }
+
+      bgmStep++;
+    }, 310);
+  } catch (e) {}
+}
+
+function stopBGM() {
+  if (bgmTimer) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+}
+
+function playSFX(type, pitchBoost = 0) {
+  if (!state.sfxOn) return;
+  try {
+    ensureAudio();
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
 
     if (type === "pop") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(540, now);
-      osc.frequency.exponentialRampToValueAtTime(820, now + 0.06);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-      osc.start(now); osc.stop(now + 0.08);
-    } else if (type === "good") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.08);
-      osc.frequency.setValueAtTime(880.00, now + 0.16);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-      osc.start(now); osc.stop(now + 0.37);
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(520 + pitchBoost * 45, now);
+      o.frequency.exponentialRampToValueAtTime(790 + pitchBoost * 55, now + 0.06);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.09);
+    } else if (type === "kaching") {
+      // Suara koin kaching dua nada tinggi
+      [987.77, 1318.51].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.16, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.29);
+      });
+    } else if (type === "star") {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(700 + pitchBoost * 150, now);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.24);
     } else if (type === "oops") {
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(230, now);
-      osc.frequency.linearRampToValueAtTime(165, now + 0.18);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now); osc.stop(now + 0.23);
-    } else if (type === "win") {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(220, now);
+      o.frequency.linearRampToValueAtTime(160, now + 0.18);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.23);
+    } else if (type === "fanfare") {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
       notes.forEach((f, i) => {
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.type = "triangle";
-        o.connect(g); g.connect(audioCtx.destination);
         o.frequency.setValueAtTime(f, now + i * 0.1);
         g.gain.setValueAtTime(0.16, now + i * 0.1);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.26);
-        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.27);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.34);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.36);
       });
     }
   } catch (e) {}
@@ -1744,12 +2127,15 @@ function speakText(htmlText) {
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = "id-ID";
     utter.rate = 0.94;
+    bgmDucked = true;
+    utter.onend = () => { bgmDucked = false; };
+    utter.onerror = () => { bgmDucked = false; };
     window.speechSynthesis.speak(utter);
-  } catch (e) {}
+  } catch (e) { bgmDucked = false; }
 }
 
 /* =========================================================
-   HELPERS & ANIMATIONS
+   HELPERS & UI ANIMATIONS
 ========================================================= */
 function shuffle(arr) {
   const copy = [...arr];
@@ -1801,19 +2187,23 @@ function updateHUD() {
   } else {
     streakPill.classList.remove("show");
   }
+  const bgmBtn = document.getElementById("btn-bgm");
+  const sfxBtn = document.getElementById("btn-sfx");
+  bgmBtn.textContent = state.bgmOn ? "🎵" : "🔕";
+  bgmBtn.classList.toggle("off", !state.bgmOn);
+  sfxBtn.textContent = state.sfxOn ? "🔊" : "🔇";
+  sfxBtn.classList.toggle("off", !state.sfxOn);
 }
 
 function updateGoalBars() {
   const pct = Math.min(100, Math.round((state.coins / CONFIG.passCoins) * 100));
   const txt = `${state.coins.toLocaleString("id-ID")} / ${CONFIG.passCoins.toLocaleString("id-ID")} 🪙`;
-  const hFill = document.getElementById("home-goal-fill");
-  const hTxt = document.getElementById("home-goal-text");
-  const sFill = document.getElementById("summary-goal-fill");
-  const sTxt = document.getElementById("summary-goal-text");
-  if (hFill) hFill.style.width = `${pct}%`;
-  if (hTxt) hTxt.textContent = txt;
-  if (sFill) sFill.style.width = `${pct}%`;
-  if (sTxt) sTxt.textContent = txt;
+  ["home", "summary"].forEach(prefix => {
+    const f = document.getElementById(`${prefix}-goal-fill`);
+    const t = document.getElementById(`${prefix}-goal-text`);
+    if (f) f.style.width = `${pct}%`;
+    if (t) t.textContent = txt;
+  });
 }
 
 function renderLeaderboard(elId) {
@@ -1839,21 +2229,14 @@ function renderLeaderboard(elId) {
 }
 
 function showScreen(id) {
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    bgmDucked = false;
+  }
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   updateHUD();
   window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-function spawnFloatingCoin(amount) {
-  const el = document.createElement("div");
-  el.className = "float-coin";
-  el.textContent = `+${amount} 🪙`;
-  el.style.left = "50%";
-  el.style.top = "45%";
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1150);
 }
 
 function triggerShake() {
@@ -1863,11 +2246,74 @@ function triggerShake() {
   ws.classList.add("shake");
 }
 
-function bounceAvatar() {
+function bounceAvatar(withSparkle = false) {
   const av = document.getElementById("cust-avatar");
   av.classList.remove("bounce");
   void av.offsetWidth;
   av.classList.add("bounce");
+  if (withSparkle) {
+    const sp = document.getElementById("avatar-sparkle");
+    sp.classList.remove("show");
+    void sp.offsetWidth;
+    sp.classList.add("show");
+  }
+}
+
+/* Efek Toast Stamp & Partikel Koin Terbang ke Dompet Topbar */
+function showOrderCelebration(reward, bonus) {
+  const toast = document.createElement("div");
+  toast.className = "order-toast";
+  toast.innerHTML = `
+    <div class="order-toast-title">PESANAN BERES! ⭐</div>
+    <div class="order-toast-sub">+${reward} 🪙${bonus > 0 ? ` (Termasuk Bonus Streak +${bonus} 🔥)` : ""}</div>
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 1200);
+
+  const wallet = document.getElementById("coin-wallet");
+  const wRect = wallet.getBoundingClientRect();
+  const targetX = wRect.left + wRect.width / 2;
+  const targetY = wRect.top + wRect.height / 2;
+  const startX = window.innerWidth / 2;
+  const startY = window.innerHeight * 0.56;
+
+  for (let i = 0; i < 7; i++) {
+    const c = document.createElement("div");
+    c.className = "fly-coin";
+    c.textContent = "🪙";
+    document.body.appendChild(c);
+
+    const spreadX = (Math.random() - 0.5) * 140;
+    const spreadY = (Math.random() - 0.5) * 60;
+    const delay = i * 55;
+    const duration = 680;
+    const startTime = performance.now() + delay;
+
+    function animCoin(now) {
+      const t = (now - startTime) / duration;
+      if (t < 0) {
+        requestAnimationFrame(animCoin);
+        return;
+      }
+      if (t >= 1) {
+        c.remove();
+        if (i === 0) {
+          wallet.classList.add("bump");
+          setTimeout(() => wallet.classList.remove("bump"), 220);
+        }
+        return;
+      }
+      const ease = 1 - Math.pow(1 - t, 3);
+      const sx = startX + spreadX * (1 - ease);
+      const sy = startY + spreadY * (1 - ease);
+      const x = sx + (targetX - sx) * ease;
+      const y = sy + (targetY - sy) * ease - Math.sin(t * Math.PI) * 70;
+      c.style.transform = `translate(${x}px, ${y}px) scale(${1.15 - t * 0.45})`;
+      c.style.opacity = t > 0.85 ? (1 - t) * 6 : 1;
+      requestAnimationFrame(animCoin);
+    }
+    requestAnimationFrame(animCoin);
+  }
 }
 
 /* =========================================================
@@ -1886,30 +2332,34 @@ function updateHomeUI() {
 }
 
 /* =========================================================
-   GAMEPLAY ENGINE
+   GAMEPLAY ENGINE (6 PEMBELI: 2 KALI, 2 BAGI, 2 PECAHAN)
 ========================================================= */
 function startRound() {
+  ensureAudio();
+  if (state.bgmOn) startBGM();
+
   if (!state.name) {
     const input = document.getElementById("student-name");
     const val = input.value.trim();
     if (!val) {
       input.focus();
       input.style.borderColor = "#EF4444";
-      playTone("oops");
+      playSFX("oops");
       return;
     }
     state.name = val;
     saveState();
   }
 
-  const mulCount = Math.random() < 0.5 ? 3 : 2;
-  const fracCount = CONFIG.questionsPerRound - mulCount;
-  const muls = shuffle(MUL_BANK).slice(0, mulCount).map(q => ({ ...q, type: "mul" }));
-  const fracs = shuffle(FRAC_BANK).slice(0, fracCount).map(q => ({ ...q, type: "frac" }));
+  const muls = shuffle(MUL_BANK).slice(0, 2).map(q => ({ ...q, type: "mul" }));
+  const divs = shuffle(DIV_BANK).slice(0, 2).map(q => ({ ...q, type: "div" }));
+  const fracs = shuffle(FRAC_BANK).slice(0, 2).map(q => ({ ...q, type: "frac" }));
 
-  round.questions = shuffle([...muls, ...fracs]);
+  round.questions = shuffle([...muls, ...divs, ...fracs]);
   round.idx = 0;
   round.earned = 0;
+  round.perfectCount = 0;
+  round.rankBefore = getMyRank();
 
   showScreen("screen-play");
   loadQuestion();
@@ -1923,19 +2373,22 @@ function loadQuestion() {
   round.step = 1;
   round.slots = {};
   round.pickedIndices = new Set();
+  round.divStock = q.type === "div" ? q.total : 0;
+  round.divPerBag = 0;
 
   const pct = (round.idx / round.questions.length) * 100;
   document.getElementById("round-progress").style.width = `${pct}%`;
   document.getElementById("round-label").textContent = `Pembeli ${round.idx + 1} / ${round.questions.length}`;
 
+  const lapakLabel = q.type === "mul" ? "Lapak Perkalian" : q.type === "div" ? "Lapak Pembagian" : "Lapak Pecahan";
   document.getElementById("cust-avatar").textContent = cust.avatar;
-  document.getElementById("cust-name").textContent =
-    `${cust.name} • ${q.type === "mul" ? "Lapak Perkalian" : "Lapak Pecahan"}`;
+  document.getElementById("cust-name").textContent = `${cust.name} • ${lapakLabel}`;
   document.getElementById("story-text").innerHTML = q.story;
-  bounceAvatar();
+  bounceAvatar(false);
   hideFeedback();
 
   if (q.type === "mul") renderMulStep1(q);
+  else if (q.type === "div") renderDivStep1(q);
   else renderFracStep1(q);
 }
 
@@ -1949,15 +2402,15 @@ function hideFeedback() {
   document.getElementById("feedback-box").className = "feedback";
 }
 
-/* ---------- PERKALIAN ---------- */
+/* ---------- 1. LAPAK PERKALIAN ---------- */
 function renderMulVisual(q, g, p) {
   const stage = document.getElementById("table-stage");
   if (!g || !p) {
     stage.innerHTML = `
       <div class="wood-sign">🧺 Meja Lapak ${q.item.toUpperCase()}</div>
-      <div style="font-size:44px;">${q.emoji}</div>
-      <div style="font-size:13px;font-weight:800;color:#5C3411;max-width:280px;">
-        Geser atau ketuk angka ke kotak di mesin kasir untuk menata ${q.item} di meja kayu ini!
+      <div style="font-size:38px;">${q.emoji}</div>
+      <div style="font-size:12.5px;font-weight:800;color:#5C3411;max-width:280px;">
+        Geser atau ketuk angka ke kotak di bawah untuk menata ${q.item} di meja kayu ini!
       </div>
     `;
     return;
@@ -2000,7 +2453,7 @@ function renderMulStep1(q) {
         <div class="drop-slot orange-slot" data-slot="b">?</div>
       </div>
     </div>
-    <div class="tray-hint">👆 Geser (drag) atau ketuk kartu angka di bawah (ketuk kotak untuk hapus):</div>
+    <div class="tray-hint">👆 Geser (drag) atau ketuk angka di bawah (ketuk kotak untuk hapus):</div>
     <div class="card-tray">
       ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
     </div>
@@ -2010,34 +2463,26 @@ function renderMulStep1(q) {
   bindDragAndTap(() => renderMulVisual(q, round.slots.a, round.slots.b));
 
   document.getElementById("btn-check").onclick = () => {
-    const a = round.slots.a;
-    const b = round.slots.b;
+    const a = round.slots.a, b = round.slots.b;
     if (!a || !b) {
-      playTone("oops");
-      triggerShake();
+      playSFX("oops"); triggerShake();
       showFeedback("Isi kedua kotak biru dan oranye dulu ya!");
       return;
     }
     state.totalChecks++;
     if (a === q.groups && b === q.perGroup) {
       state.correctChecks++;
-      playTone("good");
-      bounceAvatar();
+      playSFX("pop", 3);
+      bounceAvatar(true);
       showFeedback(`Mantap! Benar banget: ${q.groups} ${q.container} berisi ${q.perGroup} ${q.item}. Sekarang hitung total semuanya!`, "good");
       renderMulStep2(q);
     } else if (a === q.perGroup && b === q.groups) {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback(`Wah kebalik nih! Di meja jadi ${a} ${q.container} isi ${b}. Padahal pembeli minta ${q.groups} ${q.container} isi ${q.perGroup}. Tukar yuk!`);
     } else {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback(`Coba baca lagi ceritanya pelan-pelan! Berapa jumlah ${q.container} (biru) dan berapa isi tiap ${q.container} (oranye)?`);
     }
   };
@@ -2073,7 +2518,7 @@ function renderMulStep2(q) {
         <div class="drop-slot green-slot" data-slot="res">?</div>
       </div>
     </div>
-    <div class="tray-hint">👆 Boleh hitung langsung gambar di meja kayu, lalu pilih hasilnya:</div>
+    <div class="tray-hint">👆 Hitung semua gambar di meja kayu, lalu pilih hasilnya:</div>
     <div class="card-tray">
       ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
     </div>
@@ -2085,8 +2530,7 @@ function renderMulStep2(q) {
   document.getElementById("btn-check").onclick = () => {
     const res = round.slots.res;
     if (!res) {
-      playTone("oops");
-      triggerShake();
+      playSFX("oops"); triggerShake();
       showFeedback("Geser atau ketuk angka totalnya ke kotak hijau dulu ya!");
       return;
     }
@@ -2095,11 +2539,8 @@ function renderMulStep2(q) {
       state.correctChecks++;
       finishCurrentQuestion("mul");
     } else {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       if (res === q.groups + q.perGroup) {
         showFeedback(`Eh, ${q.groups} + ${q.perGroup} itu penjumlahan, bukan perkalian! Yuk hitung semua ${q.emoji} di meja satu per satu.`);
       } else {
@@ -2109,7 +2550,185 @@ function renderMulStep2(q) {
   };
 }
 
-/* ---------- PECAHAN ---------- */
+/* ---------- 2. LAPAK PEMBAGIAN (INTERAKTIF BERBAGI ADIL) ---------- */
+function renderDivVisual(q, showInteractive) {
+  const stage = document.getElementById("table-stage");
+  if (!showInteractive) {
+    stage.innerHTML = `
+      <div class="wood-sign">🧺 Meja Berbagi Adil (${q.item.toUpperCase()})</div>
+      <div style="font-size:38px;">${q.emoji}</div>
+      <div style="font-size:12.5px;font-weight:800;color:#5C3411;max-width:290px;">
+        Susun rumus <b>Semua Barang ÷ Jumlah Wadah</b> dulu, lalu kita bagikan bareng-bareng di meja ini!
+      </div>
+    `;
+    return;
+  }
+
+  let bagsHtml = "";
+  for (let i = 1; i <= q.groups; i++) {
+    bagsHtml += `
+      <div class="group-bag div-bag">
+        <div class="group-bag-label">${q.container} ${i} (${round.divPerBag})</div>
+        <div class="group-items">${round.divPerBag > 0 ? q.emoji.repeat(round.divPerBag) : "⬜"}</div>
+      </div>
+    `;
+  }
+
+  const stockDisplay = round.divStock > 0
+    ? q.emoji.repeat(round.divStock)
+    : "✅ Stok Habis! Semua sudah terbagi rata!";
+
+  stage.innerHTML = `
+    <div class="stock-basket">
+      <div class="stock-header">🧺 Keranjang Stok: Sisa <b>${round.divStock}</b> ${q.item}</div>
+      <div class="stock-items">${stockDisplay}</div>
+    </div>
+    ${round.divStock > 0
+      ? `<button id="btn-share-one" class="btn btn-purple share-action-btn">🤲 Bagikan 1 ke Tiap ${q.container} (-${q.groups})</button>`
+      : `<div class="picked-counter">🎉 Setiap ${q.container} berisi <b>${round.divPerBag} ${q.item}</b>!</div>`
+    }
+    <div class="groups-grid">${bagsHtml}</div>
+  `;
+
+  const shareBtn = document.getElementById("btn-share-one");
+  if (shareBtn) {
+    shareBtn.onclick = () => {
+      if (round.divStock >= q.groups) {
+        round.divStock -= q.groups;
+        round.divPerBag += 1;
+        playSFX("pop", round.divPerBag);
+        renderDivVisual(q, true);
+        if (round.divStock === 0) {
+          playSFX("star", 2);
+          showFeedback(`Keren! Semua ${q.total} ${q.item} sudah terbagi rata. Sekarang masukkan isi tiap ${q.container} ke kotak hijau!`, "good");
+        }
+      }
+    };
+  }
+}
+
+function renderDivStep1(q) {
+  renderDivVisual(q, false);
+  const ws = document.getElementById("workspace");
+  const ans = q.total / q.groups;
+  const choices = makeChoices(
+    [q.total, q.groups],
+    [ans, q.total - q.groups, q.groups + 2, q.total + 2]
+  );
+
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 1 dari 2 • Susun Bentuk Pembagian</div>
+    <div class="formula-row">
+      <div class="slot-col">
+        <div class="slot-label blue">Semua ${q.item}</div>
+        <div class="drop-slot blue-slot" data-slot="a">?</div>
+      </div>
+      <div class="op-symbol">÷</div>
+      <div class="slot-col">
+        <div class="slot-label orange">Jumlah ${q.container}</div>
+        <div class="drop-slot orange-slot" data-slot="b">?</div>
+      </div>
+    </div>
+    <div class="tray-hint">👆 Geser (drag) atau ketuk angka ke kotak di atas:</div>
+    <div class="card-tray">
+      ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
+    </div>
+    <button id="btn-check" class="btn btn-purple">✅ Siapkan Keranjang Stok</button>
+  `;
+
+  bindDragAndTap();
+
+  document.getElementById("btn-check").onclick = () => {
+    const a = round.slots.a, b = round.slots.b;
+    if (!a || !b) {
+      playSFX("oops"); triggerShake();
+      showFeedback("Isi kotak Semua Barang (biru) dan Jumlah Wadah (oranye) dulu ya!");
+      return;
+    }
+    state.totalChecks++;
+    if (a === q.total && b === q.groups) {
+      state.correctChecks++;
+      playSFX("pop", 3);
+      bounceAvatar(true);
+      showFeedback(`Betul! ${q.total} ${q.item} akan dibagi ke ${q.groups} ${q.container}. Ketuk tombol "🤲 Bagikan 1" di meja kayu sampai stok habis!`, "good");
+      renderDivStep2(q);
+    } else if (a === q.groups && b === q.total) {
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
+      showFeedback(`Kebalik nih! Di pembagian, angka DEPAN (biru) adalah semua barang yang dibagi (${q.total}), angka BELAKANG (oranye) adalah jumlah wadah (${q.groups}).`);
+    } else {
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
+      showFeedback(`Coba baca lagi ceritanya! Ada berapa semua ${q.item} (warna biru) dan dibagi ke berapa ${q.container} (warna oranye)?`);
+    }
+  };
+}
+
+function renderDivStep2(q) {
+  round.step = 2;
+  delete round.slots.res;
+  round.divStock = q.total;
+  round.divPerBag = 0;
+  renderDivVisual(q, true);
+
+  const ans = q.total / q.groups;
+  const choices = makeChoices(
+    [ans],
+    [ans + 1, ans - 1, ans + 2, q.groups, q.total - q.groups]
+  );
+
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 2 dari 2 • Bagikan & Tulis Hasilnya</div>
+    <div class="formula-row">
+      <div class="slot-col">
+        <div class="slot-label blue">Semua</div>
+        <div class="drop-slot locked">${q.total}</div>
+      </div>
+      <div class="op-symbol">÷</div>
+      <div class="slot-col">
+        <div class="slot-label orange">Wadah</div>
+        <div class="drop-slot locked">${q.groups}</div>
+      </div>
+      <div class="op-symbol">=</div>
+      <div class="slot-col">
+        <div class="slot-label green">Isi Tiap ${q.container}</div>
+        <div class="drop-slot green-slot" data-slot="res">?</div>
+      </div>
+    </div>
+    <div class="tray-hint">👆 Bagikan stok di meja kayu dulu, lalu pilih isi tiap ${q.container}:</div>
+    <div class="card-tray">
+      ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
+    </div>
+    <button id="btn-check" class="btn btn-green">💰 Serahkan ke Pembeli!</button>
+  `;
+
+  bindDragAndTap();
+
+  document.getElementById("btn-check").onclick = () => {
+    const res = round.slots.res;
+    if (!res) {
+      playSFX("oops"); triggerShake();
+      showFeedback("Geser atau ketuk angka jawaban ke kotak hijau dulu ya!");
+      return;
+    }
+    state.totalChecks++;
+    if (res === ans) {
+      state.correctChecks++;
+      finishCurrentQuestion("div");
+    } else {
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
+      if (round.divStock > 0) {
+        showFeedback(`Belum tepat nih! Coba ketuk tombol "🤲 Bagikan 1" di meja kayu sampai stoknya 0 biar kelihatan jelas isinya!`);
+      } else {
+        showFeedback(`Coba lihat lagi isi satu ${q.container} di meja kayu! Ada berapa ${q.emoji} di tiap ${q.container}?`);
+      }
+    }
+  };
+}
+
+/* ---------- 3. LAPAK PECAHAN ---------- */
 function buildPieSVG(q, interactive) {
   const D = q.total;
   const cx = 100, cy = 100, rOuter = 86, rInner = 76;
@@ -2134,8 +2753,8 @@ function buildPieSVG(q, interactive) {
     const ty = (cy + 46 * Math.sin(midA)).toFixed(2);
 
     const picked = round.pickedIndices.has(i);
-    const dx = picked ? (10 * Math.cos(midA)).toFixed(2) : 0;
-    const dy = picked ? (10 * Math.sin(midA)).toFixed(2) : 0;
+    const dx = picked ? (9 * Math.cos(midA)).toFixed(2) : 0;
+    const dy = picked ? (9 * Math.sin(midA)).toFixed(2) : 0;
 
     const fillMain = picked ? "#22C55E" : q.color;
     const fillCrust = picked ? "#15803D" : (q.crust || "#B45309");
@@ -2188,7 +2807,7 @@ function renderFracStage(q, interactive) {
         const idx = Number(el.dataset.idx);
         if (round.pickedIndices.has(idx)) round.pickedIndices.delete(idx);
         else round.pickedIndices.add(idx);
-        playTone("pop");
+        playSFX("pop", round.pickedIndices.size);
         renderFracStage(q, true);
       });
     });
@@ -2200,7 +2819,7 @@ function renderFracStep1(q) {
   const ws = document.getElementById("workspace");
   ws.innerHTML = `
     <div class="step-pill">Langkah 1 dari 2 • Ambil Potongan Pesanan</div>
-    <div class="tray-hint" style="font-size:14px;padding:8px 0;">
+    <div class="tray-hint" style="font-size:13.5px;padding:6px 0;">
       👆 Sentuh potongan <b>${q.food}</b> di meja kayu sampai warna hijau sesuai pesanan pembeli!
     </div>
     <button id="btn-check" class="btn btn-blue">📦 Bungkus Potongan!</button>
@@ -2211,23 +2830,17 @@ function renderFracStep1(q) {
     state.totalChecks++;
     if (count === q.take) {
       state.correctChecks++;
-      playTone("good");
-      bounceAvatar();
+      playSFX("pop", 3);
+      bounceAvatar(true);
       showFeedback(`Pas banget! ${q.take} bagian sudah masuk kotak. Sekarang tulis nota pecahannya!`, "good");
       renderFracStep2(q);
     } else if (count < q.take) {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback(`Masih kurang nih! Baru kamu ambil ${count} bagian, padahal pembeli minta ${q.take} bagian. Ketuk lagi ya!`);
     } else {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback(`Wah kebanyakan! Kamu ambil ${count} bagian, padahal pembeli cuma minta ${q.take}. Ketuk potongan hijau untuk mengembalikannya.`);
     }
   };
@@ -2267,11 +2880,9 @@ function renderFracStep2(q) {
   bindDragAndTap();
 
   document.getElementById("btn-check").onclick = () => {
-    const num = round.slots.num;
-    const den = round.slots.den;
+    const num = round.slots.num, den = round.slots.den;
     if (!num || !den) {
-      playTone("oops");
-      triggerShake();
+      playSFX("oops"); triggerShake();
       showFeedback("Isi kotak atas (yang dibeli) dan kotak bawah (semua potongan) dulu ya!");
       return;
     }
@@ -2280,30 +2891,34 @@ function renderFracStep2(q) {
       state.correctChecks++;
       finishCurrentQuestion("frac");
     } else if (num === q.total && den === q.take) {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback("Ups, kebalik nih! Angka ATAS itu bagian yang dibeli, angka BAWAH itu semua potongannya. Tukar yuk!");
     } else {
-      round.mistakesOnCurrent++;
-      state.streak = 0;
-      updateHUD();
-      playTone("oops");
-      triggerShake();
+      round.mistakesOnCurrent++; state.streak = 0; updateHUD();
+      playSFX("oops"); triggerShake();
       showFeedback(`Cek gambar hijau di meja: yang dibeli ada ${q.take} (kotak atas) dari seluruhnya ${q.total} potongan (kotak bawah).`);
     }
   };
 }
 
+/* ---------- SELESAI 1 PEMBELI ---------- */
 function finishCurrentQuestion(type) {
-  const reward = round.mistakesOnCurrent === 0 ? 100 : (round.mistakesOnCurrent === 1 ? 75 : 50);
-  round.earned += reward;
-  state.coins += reward;
+  const baseReward = round.mistakesOnCurrent === 0 ? 100 : (round.mistakesOnCurrent === 1 ? 75 : 50);
+  if (round.mistakesOnCurrent === 0) {
+    state.streak += 1;
+    round.perfectCount += 1;
+  } else {
+    state.streak = 0;
+  }
+  const streakBonus = state.streak >= 2 ? 15 : 0;
+  const totalReward = baseReward + streakBonus;
+
+  round.earned += totalReward;
+  state.coins += totalReward;
   state.totalOrders += 1;
-  if (round.mistakesOnCurrent === 0) state.streak += 1;
   if (type === "mul") state.mulSolved += 1;
+  if (type === "div") state.divSolved += 1;
   if (type === "frac") state.fracSolved += 1;
 
   if (state.coins >= CONFIG.passCoins && !state.passedAt) {
@@ -2312,10 +2927,10 @@ function finishCurrentQuestion(type) {
   saveState();
   updateHUD();
 
-  playTone("good");
-  bounceAvatar();
-  spawnFloatingCoin(reward);
-  showFeedback(`🎉 Pembeli senang banget! Kamu dapat +${reward} Koin!`, "good");
+  playSFX("kaching");
+  bounceAvatar(true);
+  showOrderCelebration(totalReward, streakBonus);
+  showFeedback(`🎉 Pembeli senang banget! Kamu dapat +${totalReward} Koin!`, "good");
 
   const btn = document.getElementById("btn-check");
   if (btn) btn.disabled = true;
@@ -2324,11 +2939,11 @@ function finishCurrentQuestion(type) {
     round.idx++;
     if (round.idx < round.questions.length) loadQuestion();
     else showSummary();
-  }, 1100);
+  }, 1200);
 }
 
 /* =========================================================
-   DRAG-AND-DROP + TAP FALLBACK (Smooth di HP, Tablet, Desktop)
+   DRAG-AND-DROP + TAP FALLBACK (Bebas Scroll di Android)
 ========================================================= */
 function bindDragAndTap(onUpdate) {
   const ws = document.getElementById("workspace");
@@ -2339,7 +2954,7 @@ function bindDragAndTap(onUpdate) {
     round.slots[key] = Number(val);
     slotEl.textContent = val;
     slotEl.classList.add("filled");
-    playTone("pop");
+    playSFX("pop");
     if (onUpdate) onUpdate();
   }
 
@@ -2349,7 +2964,7 @@ function bindDragAndTap(onUpdate) {
     delete round.slots[key];
     slotEl.textContent = "?";
     slotEl.classList.remove("filled");
-    playTone("pop");
+    playSFX("pop");
     if (onUpdate) onUpdate();
   }
 
@@ -2411,15 +3026,40 @@ function bindDragAndTap(onUpdate) {
 }
 
 /* =========================================================
-   SUMMARY & CERTIFICATE
+   SUMMARY (3 BINTANG, ROLLING COUNTER, NAIK PERINGKAT)
 ========================================================= */
+function animateRollingCounter(el, targetVal) {
+  const start = performance.now();
+  const dur = 750;
+  function tick(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const val = Math.round(targetVal * (1 - Math.pow(1 - t, 3)));
+    el.textContent = `+${val.toLocaleString("id-ID")} Koin`;
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function showSummary() {
   const passed = state.coins >= CONFIG.passCoins;
-  const rank = getMyRank();
+  const rankNow = getMyRank();
+  const rankedUp = rankNow < round.rankBefore;
 
-  document.getElementById("summary-earned").textContent = `+${round.earned} Koin`;
+  // Hitung bintang (1..3)
+  const starCount = round.perfectCount >= 5 ? 3 : (round.perfectCount >= 3 ? 2 : 1);
+  const starEls = [...document.querySelectorAll("#summary-stars .star-item")];
+  starEls.forEach(s => s.classList.remove("lit"));
+
+  const rankUpBadge = document.getElementById("rankup-badge");
+  if (rankedUp) {
+    rankUpBadge.textContent = `⬆️ NAIK PERINGKAT! (#${round.rankBefore} → #${rankNow})`;
+    rankUpBadge.classList.add("show");
+  } else {
+    rankUpBadge.classList.remove("show");
+  }
+
   document.getElementById("summary-detail").textContent =
-    `Total Tabungan: ${state.coins.toLocaleString("id-ID")} Koin • Peringkat #${rank}`;
+    `Total Tabungan: ${state.coins.toLocaleString("id-ID")} Koin • Peringkat #${rankNow}`;
 
   const banner = document.getElementById("goal-banner");
   if (passed) {
@@ -2428,8 +3068,6 @@ function showSummary() {
     banner.style.color = "#166534";
     banner.textContent = "🏆 YEAY! Kamu tembus Peringkat #2! Struk Lulus Remedial sudah terbuka!";
     document.getElementById("btn-summary-cert").style.display = "inline-flex";
-    playTone("win");
-    launchConfetti();
   } else {
     const need = CONFIG.passCoins - state.coins;
     banner.style.background = "#FFF7ED";
@@ -2442,8 +3080,28 @@ function showSummary() {
   updateGoalBars();
   renderLeaderboard("summary-leaderboard");
   showScreen("screen-summary");
+
+  // Jalankan animasi rolling counter & bintang satu per satu
+  animateRollingCounter(document.getElementById("summary-earned"), round.earned);
+  starEls.forEach((s, idx) => {
+    if (idx < starCount) {
+      setTimeout(() => {
+        s.classList.add("lit");
+        playSFX("star", idx + 1);
+      }, 220 + idx * 240);
+    }
+  });
+
+  if (passed) {
+    setTimeout(() => { playSFX("fanfare"); launchFireworksAndConfetti(true); }, 650);
+  } else if (rankedUp) {
+    setTimeout(() => { launchFireworksAndConfetti(false); }, 400);
+  }
 }
 
+/* =========================================================
+   CERTIFICATE / STRUK LULUS
+========================================================= */
 function showCertificate() {
   const rank = getMyRank();
   const acc = state.totalChecks > 0
@@ -2469,43 +3127,69 @@ function showCertificate() {
   document.getElementById("cert-orders").textContent = state.totalOrders;
   document.getElementById("cert-acc").textContent = `${acc}%`;
   document.getElementById("cert-mul").textContent = state.mulSolved;
+  document.getElementById("cert-div").textContent = state.divSolved;
   document.getElementById("cert-frac").textContent = state.fracSolved;
   document.getElementById("cert-meta").innerHTML =
-    `Selesai: ${formattedDate}, pukul ${formattedTime}<br>Kode Verifikasi: <b>JP-${codeBase}</b>`;
+    `Selesai: ${formattedDate}, pukul ${formattedTime}<br>Kode Struk: <b>JP-${codeBase}</b>`;
   document.getElementById("cert-ss-note").textContent =
     `📸 Screenshot layar ini & kirim ke WhatsApp ${CONFIG.teacherName}!`;
 
   showScreen("screen-cert");
-  playTone("win");
-  launchConfetti();
+  playSFX("fanfare");
+  launchFireworksAndConfetti(true);
 }
 
 /* =========================================================
-   CONFETTI CANVAS
+   KEMBANG API (FIREWORKS) + CONFETTI CANVAS
 ========================================================= */
-function launchConfetti() {
-  const canvas = document.getElementById("confetti-canvas");
+let fxAnimId = null;
+function launchFireworksAndConfetti(withFireworks = false) {
+  const canvas = document.getElementById("fx-canvas");
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+  if (fxAnimId) cancelAnimationFrame(fxAnimId);
 
-  const colors = ["#FF7A00", "#22C55E", "#2589F5", "#F59E0B", "#EC4899"];
-  const pieces = Array.from({ length: 75 }, () => ({
+  const colors = ["#FF7A00", "#22C55E", "#2589F5", "#F59E0B", "#EC4899", "#8B5CF6"];
+  const confetti = Array.from({ length: 75 }, () => ({
     x: Math.random() * canvas.width,
     y: -20 - Math.random() * 140,
     w: 8 + Math.random() * 6,
     h: 6 + Math.random() * 5,
-    vy: 2.8 + Math.random() * 3.8,
-    vx: (Math.random() - 0.5) * 2.8,
+    vy: 2.6 + Math.random() * 3.6,
+    vx: (Math.random() - 0.5) * 2.6,
     rot: Math.random() * Math.PI,
     vr: (Math.random() - 0.5) * 0.22,
     color: colors[Math.floor(Math.random() * colors.length)]
   }));
 
+  const sparks = [];
+  function burst(cx, cy) {
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 28; i++) {
+      const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+      const spd = 2.2 + Math.random() * 4.2;
+      sparks.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1,
+        color: col
+      });
+    }
+  }
+
+  if (withFireworks) {
+    burst(canvas.width * 0.28, canvas.height * 0.28);
+    setTimeout(() => burst(canvas.width * 0.72, canvas.height * 0.24), 260);
+    setTimeout(() => burst(canvas.width * 0.5, canvas.height * 0.18), 550);
+  }
+
   let frames = 0;
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
+
+    confetti.forEach(p => {
       p.x += p.vx;
       p.y += p.vy;
       p.rot += p.vr;
@@ -2516,9 +3200,31 @@ function launchConfetti() {
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
     });
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.08;
+      s.life -= 0.022;
+      if (s.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = s.life;
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
     frames++;
-    if (frames < 115) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (frames < 140 || sparks.length > 0) {
+      fxAnimId = requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
   }
   tick();
 }
@@ -2528,7 +3234,7 @@ function launchConfetti() {
 ========================================================= */
 document.getElementById("btn-start").addEventListener("click", startRound);
 document.getElementById("btn-next-round").addEventListener("click", startRound);
-document.getElementById("btn-view-cert").addEventListener("click", showCertificate);
+document.getElementById("btn-view-cert").addEventListener("click", () => { ensureAudio(); showCertificate(); });
 document.getElementById("btn-summary-cert").addEventListener("click", showCertificate);
 document.getElementById("btn-cert-playmore").addEventListener("click", startRound);
 
@@ -2542,25 +3248,30 @@ document.getElementById("btn-home").addEventListener("click", () => {
   showScreen("screen-home");
 });
 
-document.getElementById("btn-mute").addEventListener("click", () => {
-  state.muted = !state.muted;
+document.getElementById("btn-bgm").addEventListener("click", () => {
+  state.bgmOn = !state.bgmOn;
   saveState();
-  document.getElementById("btn-mute").textContent = state.muted ? "🔇" : "🔊";
+  updateHUD();
+  if (state.bgmOn) startBGM();
+  else stopBGM();
+});
+
+document.getElementById("btn-sfx").addEventListener("click", () => {
+  state.sfxOn = !state.sfxOn;
+  saveState();
+  updateHUD();
+  if (state.sfxOn) playSFX("pop");
 });
 
 // Custom Modal untuk Ganti Nama
 const modalSwitch = document.getElementById("modal-switch");
-document.getElementById("btn-switch-user").addEventListener("click", () => {
-  modalSwitch.classList.add("open");
-});
-document.getElementById("btn-modal-cancel").addEventListener("click", () => {
-  modalSwitch.classList.remove("open");
-});
+document.getElementById("btn-switch-user").addEventListener("click", () => modalSwitch.classList.add("open"));
+document.getElementById("btn-modal-cancel").addEventListener("click", () => modalSwitch.classList.remove("open"));
 document.getElementById("btn-modal-confirm").addEventListener("click", () => {
   modalSwitch.classList.remove("open");
   state = {
-    name: "", coins: 0, totalOrders: 0, mulSolved: 0, fracSolved: 0,
-    totalChecks: 0, correctChecks: 0, passedAt: null, muted: state.muted, streak: 0
+    name: "", coins: 0, totalOrders: 0, mulSolved: 0, divSolved: 0, fracSolved: 0,
+    totalChecks: 0, correctChecks: 0, passedAt: null, bgmOn: state.bgmOn, sfxOn: state.sfxOn, streak: 0
   };
   saveState();
   document.getElementById("student-name").value = "";
@@ -2569,7 +3280,6 @@ document.getElementById("btn-modal-confirm").addEventListener("click", () => {
 
 // Init
 loadState();
-document.getElementById("btn-mute").textContent = state.muted ? "🔇" : "🔊";
 updateHomeUI();
 </script>
 </body>
