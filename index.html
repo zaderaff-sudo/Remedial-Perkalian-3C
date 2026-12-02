@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Juragan Pasar Ceria — Misi Matematika</title>
+
+  <!-- Google Fonts: Fredoka (Chunky Game Font) & Nunito (Ramah Baca Anak SD) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FFF7E6;
+      --bg-dot: #F6E4C1;
+      --card: #FFFFFF;
+      --wood-light: #E8B87D;
+      --wood-mid: #D49B59;
+      --wood-dark: #A66E33;
+      --wood-border: #8B5723;
+
+      --orange: #FF7A00;
+      --orange-dark: #CC5800;
+      --orange-soft: #FFEDD5;
+      --orange-text: #C2410C;
+
+      --blue: #2589F5;
+      --blue-dark: #1361BD;
+      --blue-soft: #DBEAFE;
+      --blue-text: #1D4ED8;
+
+      --green: #22C55E;
+      --green-dark: #15803D;
+      --green-soft: #DCFCE7;
+      --green-text: #166534;
+
+      --red: #EF4444;
+      --red-dark: #B91C1C;
+      --gold: #F59E0B;
+      --gold-dark: #B45309;
+
+      --text: #332419;
+      --muted: #766150;
+      --border: #EEDBBF;
+      --shadow-soft: 0 8px 20px rgba(107, 65, 22, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--bg-dot) 2px, transparent 2px),
+        radial-gradient(var(--bg-dot) 2px, var(--bg-cream) 2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
+
+    h1, h2, h3, .font-display, .btn, .drag-card, .drop-slot, .coin-pill, .streak-pill, .rank-badge {
+      font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    }
+
+    /* ================= APP SHELL ================= */
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ================= SCALLOPED MARKET AWNING (3D) ================= */
+    .awning-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      filter: drop-shadow(0 5px 6px rgba(110, 42, 16, 0.16));
+    }
+
+    .awning-stripes {
+      height: 22px;
+      background: repeating-linear-gradient(
+        90deg,
+        #E53935 0px,
+        #E53935 34px,
+        #FFFDF5 34px,
+        #FFFDF5 68px
+      );
+      position: relative;
+    }
+
+    .awning-scallops {
+      height: 14px;
+      width: 100%;
+      background:
+        radial-gradient(circle at 17px 0, #C62828 16px, transparent 17px) 0 0 / 68px 14px repeat-x,
+        radial-gradient(circle at 51px 0, #EFE4CE 16px, transparent 17px) 0 0 / 68px 14px repeat-x;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--border);
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #A83E0A;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFE082, #FFB300);
+      border: 2px solid #F59E0B;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 3px 0 #D97706;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .coin-pill {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 2.5px solid #F59E0B;
+      box-shadow: 0 3px 0 #D97706;
+      color: #92400E;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .streak-pill {
+      background: linear-gradient(180deg, #FFEDD5 0%, #FED7AA 100%);
+      border: 2.5px solid #F97316;
+      box-shadow: 0 3px 0 #C2410C;
+      color: #9A3412;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .streak-pill.show {
+      display: inline-flex;
+      animation: popBounce 0.3s ease;
+    }
+
+    .icon-btn {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      box-shadow: 0 3px 0 #DEC6A4;
+      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #DEC6A4;
+    }
+
+    /* ================= BUNTING DECORATION ================= */
+    .bunting-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 16px;
+      overflow: hidden;
+      height: 16px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 14px solid #F59E0B;
+      flex-shrink: 0;
+    }
+    .flag:nth-child(4n+1) { border-top-color: #EF4444; }
+    .flag:nth-child(4n+2) { border-top-color: #22C55E; }
+    .flag:nth-child(4n+3) { border-top-color: #3B82F6; }
+    .flag:nth-child(4n+4) { border-top-color: #F59E0B; }
+
+    /* ================= SCREENS & GRID ================= */
+    .screen {
+      display: none;
+      flex: 1;
+      padding: 12px 16px 24px;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .centered-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= CARDS ================= */
+    .card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 6px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
+    }
+
+    /* ================= CHUNKY 3D GAME BUTTONS ================= */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0));
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #FF922B 0%, #FF7A00 100%);
+      color: #FFF;
+      box-shadow: 0 5px 0 var(--orange-dark);
+    }
+    .btn-primary:active { box-shadow: 0 1px 0 var(--orange-dark); }
+
+    .btn-green {
+      background: linear-gradient(180deg, #34D399 0%, #22C55E 100%);
+      color: #FFF;
+      box-shadow: 0 5px 0 var(--green-dark);
+    }
+    .btn-green:active { box-shadow: 0 1px 0 var(--green-dark); }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #4DA3FF 0%, #2589F5 100%);
+      color: #FFF;
+      box-shadow: 0 5px 0 var(--blue-dark);
+    }
+    .btn-blue:active { box-shadow: 0 1px 0 var(--blue-dark); }
+
+    .btn-outline {
+      background: #FFFDF9;
+      color: var(--text);
+      border: 2.5px solid var(--border);
+      box-shadow: 0 4px 0 #DEC6A4;
+    }
+    .btn-outline:active { box-shadow: 0 1px 0 #DEC6A4; }
+
+    .btn:disabled {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* ================= HOME HERO ================= */
+    .hero-card {
+      background: linear-gradient(180deg, #FFF3D1 0%, #FFFFFF 65%);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #FFE4B5;
+      color: #9A3412;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #FDBA74;
+      margin-bottom: 8px;
+    }
+
+    .hero-emojis {
+      font-size: 48px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      animation: floatGentle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #9A3412;
+      line-height: 1.15;
+    }
+
+    .hero-card p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .input-wrap label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #7C2D12;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 3px solid #FDBA74;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: #FFFFFF;
+      user-select: text;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .name-input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.18);
+    }
+
+    .player-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFF7ED;
+      border: 2.5px dashed #FB923C;
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-top: 12px;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .link-btn {
+      background: #FFFFFF;
+      border: 2px solid #93C5FD;
+      color: var(--blue-text);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ================= GOAL PROGRESS BAR ================= */
+    .goal-card {
+      background: #FFFDF7;
+      border: 2.5px solid #FDE68A;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .goal-track {
+      width: 100%;
+      height: 14px;
+      background: #F3E5CA;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #E5CFA7;
+    }
+
+    .goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FF9800, #22C55E);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ================= LEADERBOARD ================= */
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .lb-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #9A3412;
+    }
+
+    .target-pill {
+      font-size: 11.5px;
+      font-weight: 900;
+      background: var(--green-soft);
+      color: var(--green-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid #86EFAC;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #FAF3E6;
+      border: 2px solid transparent;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .lb-row.boss {
+      background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #F59E0B;
+      color: #78350F;
+    }
+
+    .lb-row.me {
+      background: linear-gradient(90deg, #E0F2FE 0%, #BAE6FD 100%);
+      border-color: #0284C7;
+      color: #0C4A6E;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.16);
+    }
+
+    .lb-row.target-slot {
+      border: 2px dashed #22C55E;
+      background: #F0FDF4;
+    }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E8D9C0;
+      color: #5C4735;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .lb-row.boss .rank-badge { background: #F59E0B; color: #FFF; }
+    .lb-row.me .rank-badge { background: #0284C7; color: #FFF; }
+
+    .lb-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-coins {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #B45309;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* ================= PLAY SCREEN ================= */
+    .play-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .round-track {
+      flex: 1;
+      height: 15px;
+      background: #EBD8BA;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #DEC49D;
+    }
+
+    .round-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF9800, #22C55E);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .round-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      background: #FFF;
+      border: 2px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #7C2D12;
+      white-space: nowrap;
+    }
+
+    /* Customer Dialog */
+    .customer-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 5px 0 rgba(212, 184, 146, 0.5);
+    }
+
+    .avatar-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FFEDD5, #FDE68A);
+      border: 3px solid #FB923C;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #EA580C;
+    }
+
+    .avatar-box.bounce {
+      animation: avatarBounce 0.55s ease;
+    }
+
+    @keyframes avatarBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-10px) scale(1.1); }
+      70% { transform: translateY(0) scale(0.96); }
+    }
+
+    .speech-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .customer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .customer-tag {
+      font-size: 12px;
+      font-weight: 900;
+      color: #9A3412;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .speak-btn {
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+      color: #0369A1;
+      border: 2px solid #38BDF8;
+      box-shadow: 0 2px 0 #0284C7;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speak-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hl-blue {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 900;
+      border: 1.5px solid #93C5FD;
+      white-space: nowrap;
+    }
+
+    .hl-orange {
+      background: var(--orange-soft);
+      color: var(--orange-text);
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 900;
+      border: 1.5px solid #FDBA74;
+      white-space: nowrap;
+    }
+
+    /* ================= WOODEN STALL TABLE (VISUAL STAGE) ================= */
+    .wood-table {
+      background-color: var(--wood-light);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(139, 87, 35, 0.08) 0px,
+          rgba(139, 87, 35, 0.08) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(180deg, #F2C994 0%, #E1AB6B 100%);
+      border: 4px solid var(--wood-border);
+      border-radius: 22px;
+      padding: 14px;
+      min-height: 165px;
+      box-shadow:
+        inset 0 4px 0 rgba(255, 255, 255, 0.35),
+        0 7px 0 var(--wood-dark),
+        var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .wood-sign {
+      background: #7C4A1D;
+      color: #FFF8EB;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid #FDE68A;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .groups-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .group-bag {
+      background: #FFFDF9;
+      border: 2.5px solid #60A5FA;
+      border-radius: 14px;
+      padding: 7px 9px;
+      min-width: 74px;
+      box-shadow: 0 4px 0 #93C5FD;
+      animation: popBounce 0.25s ease;
+    }
+
+    .group-bag-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #1D4ED8;
+      margin-bottom: 3px;
+      text-transform: capitalize;
+    }
+
+    .group-items {
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 1px;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Fraction SVG & 3D Bar */
+    .fraction-svg {
+      width: 190px;
+      height: 190px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 8px rgba(82, 43, 12, 0.22));
+    }
+
+    .pie-slice {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+      cursor: pointer;
+    }
+
+    .pie-slice:hover {
+      filter: brightness(1.06);
+    }
+
+    .bar-wrap {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      padding: 10px;
+      background: linear-gradient(180deg, #5C3A21 0%, #3E2411 100%);
+      border: 3px solid #2A170A;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 380px;
+      justify-content: center;
+      box-shadow: 0 5px 0 rgba(42, 23, 10, 0.35);
+    }
+
+    .bar-piece {
+      flex: 1;
+      height: 62px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
+      border: 2.5px solid #78350F;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,0.3), 0 4px 0 #5C2808;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
+    }
+
+    .bar-piece.picked {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border-color: #14532D;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,0.4), 0 6px 10px rgba(0,0,0,0.22);
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .picked-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #14532D;
+      background: #DCFCE7;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid #4ADE80;
+      box-shadow: 0 2px 0 rgba(20, 83, 45, 0.18);
+    }
+
+    /* ================= CASH REGISTER WORKSPACE ================= */
+    .workspace-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 6px 0 rgba(212, 184, 146, 0.55), var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .workspace-card.shake {
+      animation: shakeGentle 0.36s ease;
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      45% { transform: translateX(7px); }
+      70% { transform: translateX(-4px); }
+      85% { transform: translateX(4px); }
+    }
+
+    .step-pill {
+      align-self: center;
+      background: #FFF3D6;
+      color: #9A3412;
+      border: 2px solid #FDBA74;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      padding: 4px 0;
+    }
+
+    .slot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .slot-label {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .slot-label.blue { color: var(--blue-text); }
+    .slot-label.orange { color: var(--orange-text); }
+    .slot-label.green { color: var(--green-text); }
+
+    .drop-slot {
+      width: 72px;
+      height: 62px;
+      border-radius: 16px;
+      border: 3px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .drop-slot.blue-slot { border-color: #60A5FA; background: #EFF6FF; }
+    .drop-slot.orange-slot { border-color: #FB923C; background: #FFF7ED; }
+    .drop-slot.green-slot { border-color: #4ADE80; background: #F0FDF4; }
+
+    .drop-slot.active-hover {
+      transform: scale(1.09);
+      border-style: solid;
+      box-shadow: 0 0 0 5px rgba(255, 122, 0, 0.25);
+    }
+
+    .drop-slot.filled {
+      border-style: solid;
+      background: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .drop-slot.locked {
+      background: var(--green-soft);
+      border: 3px solid var(--green);
+      color: var(--green-text);
+      pointer-events: none;
+    }
+
+    .op-symbol {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #9A3412;
+      margin-top: 18px;
+    }
+
+    /* Fraction Nota */
+    .frac-nota {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+    }
+
+    .frac-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .frac-line {
+      width: 120px;
+      height: 6px;
+      background: #332419;
+      border-radius: 99px;
+    }
+
+    /* Draggable Number Tiles */
+    .tray-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .card-tray {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+
+    .drag-card {
+      width: 68px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFE8CC 100%);
+      border: 3px solid #FB923C;
+      box-shadow: 0 5px 0 #EA580C;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #9A3412;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.1s ease;
+    }
+
+    .drag-card:active {
+      transform: scale(0.94);
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 72px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FF922B 0%, #FF7A00 100%);
+      color: #FFF;
+      border: 3px solid #FFF;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Feedback Banner */
+    .feedback {
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      display: none;
+      text-align: center;
+    }
+
+    .feedback.show {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+    .feedback.warn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2.5px solid #FBBF24;
+    }
+    .feedback.good {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border: 2.5px solid #4ADE80;
+    }
+
+    /* Floating Coin Animation */
+    .float-coin {
+      position: fixed;
+      z-index: 9998;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #D97706;
+      text-shadow: 0 2px 0 #FFF, 0 4px 10px rgba(0,0,0,0.2);
+      animation: coinFly 1.1s ease-out forwards;
+    }
+
+    @keyframes coinFly {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1); }
+    }
+
+    /* ================= SUMMARY SCREEN ================= */
+    .summary-hero {
+      text-align: center;
+      background: linear-gradient(180deg, #DCFCE7 0%, #FFFFFF 65%);
+      border-color: #86EFAC;
+    }
+
+    .earned-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #D97706;
+      margin: 4px 0;
+    }
+
+    .goal-banner {
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-align: center;
+      border: 2.5px solid;
+    }
+
+    /* ================= CERTIFICATE / STRUK LULUS (1 LAYAR HP) ================= */
+    .receipt-card {
+      background: #FFFFFF;
+      border: 3.5px dashed #16A34A;
+      border-radius: 22px;
+      padding: 16px 14px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.16);
+    }
+
+    .receipt-stamp {
+      display: inline-block;
+      background: linear-gradient(180deg, #22C55E, #16A34A);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 3px 0 #15803D;
+      margin-bottom: 6px;
+    }
+
+    .receipt-title {
+      margin: 2px 0 0;
+      font-size: 21px;
+      color: #14532D;
+    }
+
+    .receipt-sub {
+      margin: 2px 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .receipt-student-box {
+      background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 2.5px solid #86EFAC;
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .receipt-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #0F172A;
+      word-break: break-word;
+    }
+
+    .receipt-rank {
+      font-size: 13px;
+      font-weight: 900;
+      color: #B45309;
+      margin-top: 2px;
+    }
+
+    .receipt-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-tile {
+      background: #FAF4E8;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #9A3412;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .receipt-meta {
+      border-top: 2px dashed var(--border);
+      padding-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .ss-banner {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 2.5px solid #F59E0B;
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    /* ================= CUSTOM MODAL (Pengganti confirm/alert) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 30, 18, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .modal-box {
+      background: #FFFDF9;
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #9A3412;
+    }
+
+    .modal-box p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ================= TABLET & DESKTOP SPLIT-SCREEN (>= 820px) ================= */
+    @media (min-width: 820px) {
+      .topbar {
+        padding: 12px 24px;
+        border-radius: 0 0 22px 22px;
+        border-left: 3px solid var(--border);
+        border-right: 3px solid var(--border);
+      }
+
+      .brand { font-size: 21px; }
+
+      .screen {
+        padding: 18px 24px 32px;
+      }
+
+      .split-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .play-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .wood-table {
+        min-height: 260px;
+        padding: 20px;
+      }
+
+      .fraction-svg {
+        width: 220px;
+        height: 220px;
+      }
+
+      .story-text {
+        font-size: 17px;
+      }
+
+      .drop-slot {
+        width: 80px;
+        height: 68px;
+        font-size: 28px;
+      }
+
+      .drag-card {
+        width: 74px;
+        height: 64px;
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Atap Kios Pasar 3D Bergelombang -->
+    <div class="awning-wrap">
+      <div class="awning-stripes"></div>
+      <div class="awning-scallops"></div>
+    </div>
+
+    <!-- Header HUD -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏪</div>
+        <span>Juragan Pasar</span>
+      </div>
+      <div class="hud-group">
+        <div id="streak-pill" class="streak-pill">🔥 <span id="top-streak">0</span></div>
+        <div class="coin-pill">🪙 <span id="top-coins">0</span></div>
+        <button class="icon-btn" id="btn-mute" title="Suara">🔊</button>
+        <button class="icon-btn" id="btn-home" title="Menu Utama">🏠</button>
+      </div>
+    </header>
+
+    <!-- Dekorasi Bendera Pasar -->
+    <div class="bunting-strip" aria-hidden="true">
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+      <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    </div>
+
+    <!-- ================= SCREEN 1: HOME ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="split-grid">
+        <!-- Kolom Kiri: Hero + Nama + Target + Tombol Mulai -->
+        <div class="col-stack">
+          <div class="card hero-card">
+            <div class="hero-badge">🎯 MISI MATEMATIKA KELAS 3</div>
+            <div class="hero-emojis">🧺🍎🍕🍩</div>
+            <h1>Lapak Pasar Ceria!</h1>
+            <p>Layani pembeli dengan hitungan <b>Perkalian</b> & <b>Pecahan</b>. Kumpulkan koin sampai tembus <b>Peringkat #2</b> untuk membuka Struk Lulus!</p>
+
+            <div id="name-entry-box" class="input-wrap">
+              <label for="student-name">Nama Lengkap Kamu:</label>
+              <input id="student-name" class="name-input" type="text" placeholder="Ketik namamu di sini..." maxlength="32" autocomplete="off" />
+            </div>
+
+            <div id="returning-player-box" class="player-banner" style="display:none;">
+              <div>
+                <div style="font-size:11px;color:#9A3412;font-weight:900;">PEMILIK LAPAK:</div>
+                <div id="saved-name-text" style="font-size:17px;font-weight:900;"></div>
+              </div>
+              <button class="link-btn" id="btn-switch-user">Ganti Nama</button>
+            </div>
+
+            <!-- Progress Bar Menuju Target Lulus -->
+            <div class="goal-card">
+              <div class="goal-top">
+                <span>🎯 Target Lulus (Peringkat #2)</span>
+                <span id="home-goal-text">0 / 1.200 🪙</span>
+              </div>
+              <div class="goal-track">
+                <div id="home-goal-fill" class="goal-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btn-start">🚀 Buka Lapak Sekarang!</button>
+          <button class="btn btn-green" id="btn-view-cert" style="display:none;">🎓 Lihat Struk Lulus Remedial</button>
+        </div>
+
+        <!-- Kolom Kanan: Papan Peringkat Pasar -->
+        <div class="card">
+          <div class="lb-header">
+            <h3>🏆 Papan Peringkat Pasar</h3>
+            <span class="target-pill">Target Lulus: #2</span>
+          </div>
+          <div id="home-leaderboard" class="lb-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 2: PLAY ================= -->
+    <section id="screen-play" class="screen">
+      <div class="play-topbar">
+        <div class="round-track">
+          <div id="round-progress" class="round-fill"></div>
+        </div>
+        <div id="round-label" class="round-badge">Pembeli 1 / 5</div>
+      </div>
+
+      <div class="split-grid play-grid">
+        <!-- Kolom Kiri: Dialog Pembeli + Meja Lapak Kayu -->
+        <div class="col-stack">
+          <div class="customer-card">
+            <div id="cust-avatar" class="avatar-box">👩🏻</div>
+            <div class="speech-body">
+              <div class="customer-meta">
+                <span id="cust-name" class="customer-tag">Bu Rina</span>
+                <button id="btn-speak" class="speak-btn">🔊 Bacakan</button>
+              </div>
+              <p id="story-text" class="story-text"></p>
+            </div>
+          </div>
+
+          <div id="table-stage" class="wood-table"></div>
+        </div>
+
+        <!-- Kolom Kanan: Mesin Kasir / Nota Kerja -->
+        <div class="col-stack">
+          <div id="feedback-box" class="feedback"></div>
+          <div id="workspace" class="workspace-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 3: SUMMARY ================= -->
+    <section id="screen-summary" class="screen">
+      <div class="centered-wrap">
+        <div class="card summary-hero">
+          <div style="font-size:44px;line-height:1;">🎉</div>
+          <h2 style="margin:6px 0 0;color:#166534;">Shift Lapak Selesai!</h2>
+          <div id="summary-earned" class="earned-big">+0 Koin</div>
+          <div id="summary-detail" style="font-size:13.5px;color:#57534E;font-weight:800;"></div>
+
+          <div class="goal-card" style="margin-top:12px;">
+            <div class="goal-top">
+              <span>🎯 Progres Target Lulus (#2)</span>
+              <span id="summary-goal-text">0 / 1.200 🪙</span>
+            </div>
+            <div class="goal-track">
+              <div id="summary-goal-fill" class="goal-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="goal-banner" class="goal-banner"></div>
+
+        <button class="btn btn-green" id="btn-summary-cert" style="display:none;">🎓 Buka Struk Lulus Sekarang!</button>
+        <button class="btn btn-primary" id="btn-next-round">🔁 Buka Lapak Lagi!</button>
+
+        <div class="card">
+          <div class="lb-header">
+            <h3>📊 Posisi Kamu Sekarang</h3>
+            <span class="target-pill">Target: #2</span>
+          </div>
+          <div id="summary-leaderboard" class="lb-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 4: STRUK LULUS (1 LAYAR HP) ================= -->
+    <section id="screen-cert" class="screen">
+      <div class="centered-wrap" style="max-width:440px;">
+        <div class="receipt-card">
+          <div class="receipt-stamp">✅ LULUS REMEDIAL</div>
+          <h2 class="receipt-title">STRUK JURAGAN PASAR</h2>
+          <div class="receipt-sub">Matematika Soal Cerita — Perkalian & Pecahan</div>
+
+          <div class="receipt-student-box">
+            <div id="cert-student" class="receipt-name">-</div>
+            <div id="cert-rank" class="receipt-rank">🥈 Peringkat #2 • 1.200 Koin</div>
+          </div>
+
+          <div class="receipt-stats">
+            <div class="stat-tile">
+              <div id="cert-orders" class="stat-val">0</div>
+              <div class="stat-lbl">Pesanan Selesai</div>
+            </div>
+            <div class="stat-tile">
+              <div id="cert-acc" class="stat-val">0%</div>
+              <div class="stat-lbl">Akurasi Hitungan</div>
+            </div>
+            <div class="stat-tile">
+              <div id="cert-mul" class="stat-val">0</div>
+              <div class="stat-lbl">Soal Perkalian</div>
+            </div>
+            <div class="stat-tile">
+              <div id="cert-frac" class="stat-val">0</div>
+              <div class="stat-lbl">Soal Pecahan</div>
+            </div>
+          </div>
+
+          <div id="cert-meta" class="receipt-meta"></div>
+          <div id="cert-ss-note" class="ss-banner"></div>
+        </div>
+
+        <button class="btn btn-outline" id="btn-cert-playmore">🔥 Main Lagi (Kejar Bos Pasar!)</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Modal (Ganti Nama Pemain - Tanpa confirm()) -->
+  <div id="modal-switch" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>🔄 Ganti Nama Pemain?</h3>
+      <p>Koin dan progres di perangkat ini akan dimulai dari 0 untuk pemain baru. Yakin mau ganti nama?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btn-modal-cancel" style="padding:11px;">Batal</button>
+        <button class="btn btn-primary" id="btn-modal-confirm" style="padding:11px;">Ya, Ganti</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================
+   PENGATURAN GURU (Ubah di sini jika diperlukan)
+========================================================= */
+const CONFIG = {
+  teacherName: "Pak Daffa",
+  bossLabel: "Pak Daffa (Bos Pasar) 👑",
+  bossCoins: 9999,
+  passCoins: 1200,
+  questionsPerRound: 5,
+  storageKey: "juragan_pasar_3c_v2"
+};
+
+const BOTS = [
+  { name: CONFIG.bossLabel, coins: CONFIG.bossCoins, isBoss: true },
+  { name: "Bu Susi Bakso", coins: 1150 },
+  { name: "Mang Ujang Es", coins: 880 },
+  { name: "Mbak Ani Sayur", coins: 640 },
+  { name: "Kang Budi Gorengan", coins: 430 },
+  { name: "Ceu Kokom Kue", coins: 260 },
+  { name: "Bang Jali Buah", coins: 130 },
+  { name: "Dik Rina Jajan", coins: 40 }
+];
+
+/* =========================================================
+   BANK SOAL CERITA (12 PERKALIAN & 10 PECAHAN)
+========================================================= */
+const CUSTOMERS = [
+  { name: "Bu Rina", avatar: "👩🏻" },
+  { name: "Pak RT", avatar: "👨🏻" },
+  { name: "Kak Dinda", avatar: "👩🏻‍🦱" },
+  { name: "Om Hendra", avatar: "🧔🏻" },
+  { name: "Nenek Sari", avatar: "👵🏻" },
+  { name: "Bang Dani", avatar: "🧑🏻" },
+  { name: "Tante Mia", avatar: "👩🏻‍🦰" }
+];
+
+const MUL_BANK = [
+  { groups: 3, perGroup: 4, container: "kantong", item: "apel", emoji: "🍎",
+    story: 'Bang, saya beli <span class="hl-blue">3 kantong</span> apel ya. Setiap kantong isinya <span class="hl-orange">4 apel</span>.' },
+  { groups: 4, perGroup: 3, container: "piring", item: "donat", emoji: "🍩",
+    story: 'Dek, tolong siapkan <span class="hl-blue">4 piring</span> donat. Di tiap piring isi <span class="hl-orange">3 donat</span> ya.' },
+  { groups: 2, perGroup: 5, container: "keranjang", item: "jeruk", emoji: "🍊",
+    story: 'Saya mau borong <span class="hl-blue">2 keranjang</span> jeruk manis. Satu keranjang ada <span class="hl-orange">5 jeruk</span>.' },
+  { groups: 5, perGroup: 2, container: "kotak", item: "kue", emoji: "🧁",
+    story: 'Buat acara arisan, saya pesan <span class="hl-blue">5 kotak</span> kue. Tiap kotak berisi <span class="hl-orange">2 kue</span>.' },
+  { groups: 3, perGroup: 5, container: "toples", item: "permen", emoji: "🍬",
+    story: 'Mau beli <span class="hl-blue">3 toples</span> permen dong. Setiap toples isinya <span class="hl-orange">5 permen</span>.' },
+  { groups: 4, perGroup: 4, container: "bungkus", item: "pisang", emoji: "🍌",
+    story: 'Tolong bungkuskan <span class="hl-blue">4 bungkus</span> pisang. Setiap bungkus berisi <span class="hl-orange">4 pisang</span>.' },
+  { groups: 2, perGroup: 6, container: "dus", item: "telur", emoji: "🥚",
+    story: 'Beli <span class="hl-blue">2 dus</span> telur ayam ya. Masing-masing dus isinya <span class="hl-orange">6 telur</span>.' },
+  { groups: 5, perGroup: 3, container: "mangkuk", item: "bakso", emoji: "🍡",
+    story: 'Pesan <span class="hl-blue">5 mangkuk</span> bakso ya! Setiap mangkuk dikasih <span class="hl-orange">3 butir</span> bakso.' },
+  { groups: 3, perGroup: 6, container: "keranjang", item: "stroberi", emoji: "🍓",
+    story: 'Anakku suka stroberi! Beli <span class="hl-blue">3 keranjang</span>, tiap keranjang isi <span class="hl-orange">6 stroberi</span>.' },
+  { groups: 4, perGroup: 5, container: "kotak", item: "cokelat", emoji: "🍫",
+    story: 'Saya butuh <span class="hl-blue">4 kotak</span> cokelat. Di dalam satu kotak ada <span class="hl-orange">5 cokelat</span>.' },
+  { groups: 6, perGroup: 2, container: "ikat", item: "wortel", emoji: "🥕",
+    story: 'Mau bikin sop nih! Beli <span class="hl-blue">6 ikat</span> wortel, setiap ikat isinya <span class="hl-orange">2 wortel</span>.' },
+  { groups: 5, perGroup: 4, container: "wadah", item: "anggur", emoji: "🍇",
+    story: 'Tolong <span class="hl-blue">5 wadah</span> buah anggur ya. Tiap wadah diisi <span class="hl-orange">4 tangkai</span> anggur.' }
+];
+
+const FRAC_BANK = [
+  { total: 8, take: 3, shape: "pie", food: "Martabak Manis", color: "#F59E0B", crust: "#92400E", topping: "#78350F", emoji: "🥞",
+    story: 'Martabak ini dipotong jadi <span class="hl-blue">8 bagian</span> sama besar ya. Saya mau beli <span class="hl-orange">3 potong</span> aja.' },
+  { total: 6, take: 2, shape: "pie", food: "Pizza Keju", color: "#FBBF24", crust: "#D97706", topping: "#DC2626", emoji: "🍕",
+    story: 'Pizzanya dipotong menjadi <span class="hl-blue">6 potong</span> rata. Tolong bungkuskan <span class="hl-orange">2 potong</span> buat saya.' },
+  { total: 4, take: 1, shape: "pie", food: "Kue Bolu Pandan", color: "#84CC16", crust: "#4D7C0F", topping: "#FEF08A", emoji: "🍰",
+    story: 'Kue bolu pandannya bagi jadi <span class="hl-blue">4 bagian</span> ya. Saya cuma mau beli <span class="hl-orange">1 bagian</span>.' },
+  { total: 8, take: 5, shape: "pie", food: "Pizza Sosis", color: "#FB923C", crust: "#C2410C", topping: "#B91C1C", emoji: "🍕",
+    story: 'Lagi ramai di rumah! Dari <span class="hl-blue">8 potong</span> pizza ini, saya mau beli <span class="hl-orange">5 potong</span> ya.' },
+  { total: 6, take: 4, shape: "pie", food: "Kue Tart Stroberi", color: "#F472B6", crust: "#BE185D", topping: "#FFF1F2", emoji: "🎂",
+    story: 'Kue tart ini sudah dibagi jadi <span class="hl-blue">6 potong</span>. Saya mau ambil <span class="hl-orange">4 potong</span> ya Dek.' },
+  { total: 4, take: 3, shape: "pie", food: "Semangka Segar", color: "#FB7185", crust: "#15803D", topping: "#1E293B", emoji: "🍉",
+    story: 'Semangkanya dipotong jadi <span class="hl-blue">4 bagian</span> besar. Saya beli <span class="hl-orange">3 bagian</span> biar puas!' },
+  { total: 5, take: 2, shape: "bar", food: "Cokelat Batang", emoji: "🍫",
+    story: 'Cokelat batangan ini dibagi jadi <span class="hl-blue">5 kotak</span> sama besar. Saya mau beli <span class="hl-orange">2 kotak</span> ya.' },
+  { total: 6, take: 5, shape: "bar", food: "Kue Lapis", emoji: "🍮",
+    story: 'Kue lapisnya dipotong jadi <span class="hl-blue">6 bagian</span>. Tolong bungkuskan <span class="hl-orange">5 bagian</span> buat oleh-oleh.' },
+  { total: 4, take: 2, shape: "bar", food: "Roti Bakar", emoji: "🥪",
+    story: 'Roti bakarnya dipotong jadi <span class="hl-blue">4 potong</span> ya. Saya mau beli <span class="hl-orange">2 potong</span> dulu.' },
+  { total: 8, take: 4, shape: "bar", food: "Cokelat Kacang", emoji: "🍫",
+    story: 'Satu papan cokelat ini ada <span class="hl-blue">8 kotak</span>. Saya mau beli <span class="hl-orange">4 kotak</span> saja.' }
+];
+
+/* =========================================================
+   STATE & LOCAL STORAGE
+========================================================= */
+let state = {
+  name: "",
+  coins: 0,
+  totalOrders: 0,
+  mulSolved: 0,
+  fracSolved: 0,
+  totalChecks: 0,
+  correctChecks: 0,
+  passedAt: null,
+  muted: false,
+  streak: 0
+};
+
+let round = {
+  questions: [],
+  idx: 0,
+  earned: 0,
+  mistakesOnCurrent: 0,
+  step: 1,
+  slots: {},
+  pickedIndices: new Set()
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(CONFIG.storageKey);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+  } catch (e) {}
+}
+
+/* =========================================================
+   WEB AUDIO SYNTH (SFX Tanpa File Eksternal) & TTS
+========================================================= */
+let audioCtx = null;
+function playTone(type) {
+  if (state.muted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === "pop") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(540, now);
+      osc.frequency.exponentialRampToValueAtTime(820, now + 0.06);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === "good") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(880.00, now + 0.16);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.start(now); osc.stop(now + 0.37);
+    } else if (type === "oops") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(230, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.18);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now); osc.stop(now + 0.23);
+    } else if (type === "win") {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.1);
+        g.gain.setValueAtTime(0.16, now + i * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.26);
+        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.27);
+      });
+    }
+  } catch (e) {}
+}
+
+function speakText(htmlText) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = htmlText.replace(/<[^>]+>/g, "");
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = "id-ID";
+    utter.rate = 0.94;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+/* =========================================================
+   HELPERS & ANIMATIONS
+========================================================= */
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function makeChoices(requiredNums, candidateNums) {
+  const set = new Set();
+  requiredNums.forEach(n => { if (n > 0) set.add(n); });
+  for (const c of candidateNums) {
+    if (set.size >= 4) break;
+    if (c > 0) set.add(c);
+  }
+  let extra = 2;
+  while (set.size < 4) set.add(extra++);
+  return shuffle([...set]);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function getRankedList() {
+  const meName = state.name ? `${state.name} (Kamu)` : "Lapak Kamu";
+  const list = [
+    ...BOTS.map(b => ({ ...b, isMe: false })),
+    { name: meName, coins: state.coins, isMe: true, isBoss: false }
+  ];
+  list.sort((a, b) => b.coins - a.coins || (a.isMe ? -1 : 1));
+  return list;
+}
+
+function getMyRank() {
+  return getRankedList().findIndex(x => x.isMe) + 1;
+}
+
+function updateHUD() {
+  document.getElementById("top-coins").textContent = state.coins.toLocaleString("id-ID");
+  const streakPill = document.getElementById("streak-pill");
+  if (state.streak >= 2) {
+    streakPill.classList.add("show");
+    document.getElementById("top-streak").textContent = state.streak;
+  } else {
+    streakPill.classList.remove("show");
+  }
+}
+
+function updateGoalBars() {
+  const pct = Math.min(100, Math.round((state.coins / CONFIG.passCoins) * 100));
+  const txt = `${state.coins.toLocaleString("id-ID")} / ${CONFIG.passCoins.toLocaleString("id-ID")} 🪙`;
+  const hFill = document.getElementById("home-goal-fill");
+  const hTxt = document.getElementById("home-goal-text");
+  const sFill = document.getElementById("summary-goal-fill");
+  const sTxt = document.getElementById("summary-goal-text");
+  if (hFill) hFill.style.width = `${pct}%`;
+  if (hTxt) hTxt.textContent = txt;
+  if (sFill) sFill.style.width = `${pct}%`;
+  if (sTxt) sTxt.textContent = txt;
+}
+
+function renderLeaderboard(elId) {
+  const el = document.getElementById(elId);
+  const list = getRankedList();
+  el.innerHTML = list.map((item, idx) => {
+    const rank = idx + 1;
+    const medal = rank === 1 ? "🏆" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
+    const cls = ["lb-row"];
+    if (item.isBoss) cls.push("boss");
+    if (item.isMe) cls.push("me");
+    if (rank === 2 && !item.isMe) cls.push("target-slot");
+    return `
+      <div class="${cls.join(" ")}">
+        <div class="lb-left">
+          <div class="rank-badge">${medal}</div>
+          <div class="lb-name">${escapeHtml(item.name)}</div>
+        </div>
+        <div class="lb-coins">🪙 ${item.coins.toLocaleString("id-ID")}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function showScreen(id) {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  updateHUD();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function spawnFloatingCoin(amount) {
+  const el = document.createElement("div");
+  el.className = "float-coin";
+  el.textContent = `+${amount} 🪙`;
+  el.style.left = "50%";
+  el.style.top = "45%";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1150);
+}
+
+function triggerShake() {
+  const ws = document.getElementById("workspace");
+  ws.classList.remove("shake");
+  void ws.offsetWidth;
+  ws.classList.add("shake");
+}
+
+function bounceAvatar() {
+  const av = document.getElementById("cust-avatar");
+  av.classList.remove("bounce");
+  void av.offsetWidth;
+  av.classList.add("bounce");
+}
+
+/* =========================================================
+   HOME SCREEN
+========================================================= */
+function updateHomeUI() {
+  const hasName = Boolean(state.name && state.name.trim());
+  document.getElementById("name-entry-box").style.display = hasName ? "none" : "flex";
+  document.getElementById("returning-player-box").style.display = hasName ? "flex" : "none";
+  document.getElementById("saved-name-text").textContent = state.name;
+  document.getElementById("btn-view-cert").style.display =
+    state.coins >= CONFIG.passCoins ? "inline-flex" : "none";
+  updateHUD();
+  updateGoalBars();
+  renderLeaderboard("home-leaderboard");
+}
+
+/* =========================================================
+   GAMEPLAY ENGINE
+========================================================= */
+function startRound() {
+  if (!state.name) {
+    const input = document.getElementById("student-name");
+    const val = input.value.trim();
+    if (!val) {
+      input.focus();
+      input.style.borderColor = "#EF4444";
+      playTone("oops");
+      return;
+    }
+    state.name = val;
+    saveState();
+  }
+
+  const mulCount = Math.random() < 0.5 ? 3 : 2;
+  const fracCount = CONFIG.questionsPerRound - mulCount;
+  const muls = shuffle(MUL_BANK).slice(0, mulCount).map(q => ({ ...q, type: "mul" }));
+  const fracs = shuffle(FRAC_BANK).slice(0, fracCount).map(q => ({ ...q, type: "frac" }));
+
+  round.questions = shuffle([...muls, ...fracs]);
+  round.idx = 0;
+  round.earned = 0;
+
+  showScreen("screen-play");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = round.questions[round.idx];
+  const cust = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
+
+  round.mistakesOnCurrent = 0;
+  round.step = 1;
+  round.slots = {};
+  round.pickedIndices = new Set();
+
+  const pct = (round.idx / round.questions.length) * 100;
+  document.getElementById("round-progress").style.width = `${pct}%`;
+  document.getElementById("round-label").textContent = `Pembeli ${round.idx + 1} / ${round.questions.length}`;
+
+  document.getElementById("cust-avatar").textContent = cust.avatar;
+  document.getElementById("cust-name").textContent =
+    `${cust.name} • ${q.type === "mul" ? "Lapak Perkalian" : "Lapak Pecahan"}`;
+  document.getElementById("story-text").innerHTML = q.story;
+  bounceAvatar();
+  hideFeedback();
+
+  if (q.type === "mul") renderMulStep1(q);
+  else renderFracStep1(q);
+}
+
+function showFeedback(msg, kind = "warn") {
+  const fb = document.getElementById("feedback-box");
+  fb.textContent = msg;
+  fb.className = `feedback show ${kind}`;
+}
+
+function hideFeedback() {
+  document.getElementById("feedback-box").className = "feedback";
+}
+
+/* ---------- PERKALIAN ---------- */
+function renderMulVisual(q, g, p) {
+  const stage = document.getElementById("table-stage");
+  if (!g || !p) {
+    stage.innerHTML = `
+      <div class="wood-sign">🧺 Meja Lapak ${q.item.toUpperCase()}</div>
+      <div style="font-size:44px;">${q.emoji}</div>
+      <div style="font-size:13px;font-weight:800;color:#5C3411;max-width:280px;">
+        Geser atau ketuk angka ke kotak di mesin kasir untuk menata ${q.item} di meja kayu ini!
+      </div>
+    `;
+    return;
+  }
+  const safeG = Math.min(g, 8);
+  const safeP = Math.min(p, 8);
+  let bagsHtml = "";
+  for (let i = 1; i <= safeG; i++) {
+    bagsHtml += `
+      <div class="group-bag">
+        <div class="group-bag-label">${q.container} ${i}</div>
+        <div class="group-items">${q.emoji.repeat(safeP)}</div>
+      </div>
+    `;
+  }
+  stage.innerHTML = `
+    <div class="wood-sign">Meja Kamu: ${g} ${q.container} × ${p} ${q.item}</div>
+    <div class="groups-grid">${bagsHtml}</div>
+  `;
+}
+
+function renderMulStep1(q) {
+  renderMulVisual(q, null, null);
+  const ws = document.getElementById("workspace");
+  const choices = makeChoices(
+    [q.groups, q.perGroup],
+    [q.groups + q.perGroup, q.groups * q.perGroup, q.perGroup + 1, q.groups + 1]
+  );
+
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 1 dari 2 • Susun Bentuk Perkalian</div>
+    <div class="formula-row">
+      <div class="slot-col">
+        <div class="slot-label blue">Jumlah ${q.container}</div>
+        <div class="drop-slot blue-slot" data-slot="a">?</div>
+      </div>
+      <div class="op-symbol">×</div>
+      <div class="slot-col">
+        <div class="slot-label orange">Isi tiap ${q.container}</div>
+        <div class="drop-slot orange-slot" data-slot="b">?</div>
+      </div>
+    </div>
+    <div class="tray-hint">👆 Geser (drag) atau ketuk kartu angka di bawah (ketuk kotak untuk hapus):</div>
+    <div class="card-tray">
+      ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
+    </div>
+    <button id="btn-check" class="btn btn-blue">✅ Cek Susunan Meja</button>
+  `;
+
+  bindDragAndTap(() => renderMulVisual(q, round.slots.a, round.slots.b));
+
+  document.getElementById("btn-check").onclick = () => {
+    const a = round.slots.a;
+    const b = round.slots.b;
+    if (!a || !b) {
+      playTone("oops");
+      triggerShake();
+      showFeedback("Isi kedua kotak biru dan oranye dulu ya!");
+      return;
+    }
+    state.totalChecks++;
+    if (a === q.groups && b === q.perGroup) {
+      state.correctChecks++;
+      playTone("good");
+      bounceAvatar();
+      showFeedback(`Mantap! Benar banget: ${q.groups} ${q.container} berisi ${q.perGroup} ${q.item}. Sekarang hitung total semuanya!`, "good");
+      renderMulStep2(q);
+    } else if (a === q.perGroup && b === q.groups) {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback(`Wah kebalik nih! Di meja jadi ${a} ${q.container} isi ${b}. Padahal pembeli minta ${q.groups} ${q.container} isi ${q.perGroup}. Tukar yuk!`);
+    } else {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback(`Coba baca lagi ceritanya pelan-pelan! Berapa jumlah ${q.container} (biru) dan berapa isi tiap ${q.container} (oranye)?`);
+    }
+  };
+}
+
+function renderMulStep2(q) {
+  round.step = 2;
+  delete round.slots.res;
+  renderMulVisual(q, q.groups, q.perGroup);
+
+  const ans = q.groups * q.perGroup;
+  const choices = makeChoices(
+    [ans],
+    [q.groups + q.perGroup, ans + q.perGroup, ans - q.groups, ans + 2, ans - 1]
+  );
+
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 2 dari 2 • Hitung Total ${q.item}</div>
+    <div class="formula-row">
+      <div class="slot-col">
+        <div class="slot-label blue">Wadah</div>
+        <div class="drop-slot locked">${q.groups}</div>
+      </div>
+      <div class="op-symbol">×</div>
+      <div class="slot-col">
+        <div class="slot-label orange">Isi</div>
+        <div class="drop-slot locked">${q.perGroup}</div>
+      </div>
+      <div class="op-symbol">=</div>
+      <div class="slot-col">
+        <div class="slot-label green">Total</div>
+        <div class="drop-slot green-slot" data-slot="res">?</div>
+      </div>
+    </div>
+    <div class="tray-hint">👆 Boleh hitung langsung gambar di meja kayu, lalu pilih hasilnya:</div>
+    <div class="card-tray">
+      ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
+    </div>
+    <button id="btn-check" class="btn btn-green">💰 Serahkan ke Pembeli!</button>
+  `;
+
+  bindDragAndTap();
+
+  document.getElementById("btn-check").onclick = () => {
+    const res = round.slots.res;
+    if (!res) {
+      playTone("oops");
+      triggerShake();
+      showFeedback("Geser atau ketuk angka totalnya ke kotak hijau dulu ya!");
+      return;
+    }
+    state.totalChecks++;
+    if (res === ans) {
+      state.correctChecks++;
+      finishCurrentQuestion("mul");
+    } else {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      if (res === q.groups + q.perGroup) {
+        showFeedback(`Eh, ${q.groups} + ${q.perGroup} itu penjumlahan, bukan perkalian! Yuk hitung semua ${q.emoji} di meja satu per satu.`);
+      } else {
+        showFeedback(`Masih kurang tepat nih. Yuk hitung lagi semua gambar ${q.emoji} di meja kayu!`);
+      }
+    }
+  };
+}
+
+/* ---------- PECAHAN ---------- */
+function buildPieSVG(q, interactive) {
+  const D = q.total;
+  const cx = 100, cy = 100, rOuter = 86, rInner = 76;
+  let paths = "";
+
+  for (let i = 0; i < D; i++) {
+    const startA = (i * 2 * Math.PI / D) - Math.PI / 2;
+    const endA = ((i + 1) * 2 * Math.PI / D) - Math.PI / 2;
+    const midA = (startA + endA) / 2;
+
+    const ox1 = (cx + rOuter * Math.cos(startA)).toFixed(2);
+    const oy1 = (cy + rOuter * Math.sin(startA)).toFixed(2);
+    const ox2 = (cx + rOuter * Math.cos(endA)).toFixed(2);
+    const oy2 = (cy + rOuter * Math.sin(endA)).toFixed(2);
+
+    const ix1 = (cx + rInner * Math.cos(startA)).toFixed(2);
+    const iy1 = (cy + rInner * Math.sin(startA)).toFixed(2);
+    const ix2 = (cx + rInner * Math.cos(endA)).toFixed(2);
+    const iy2 = (cy + rInner * Math.sin(endA)).toFixed(2);
+
+    const tx = (cx + 46 * Math.cos(midA)).toFixed(2);
+    const ty = (cy + 46 * Math.sin(midA)).toFixed(2);
+
+    const picked = round.pickedIndices.has(i);
+    const dx = picked ? (10 * Math.cos(midA)).toFixed(2) : 0;
+    const dy = picked ? (10 * Math.sin(midA)).toFixed(2) : 0;
+
+    const fillMain = picked ? "#22C55E" : q.color;
+    const fillCrust = picked ? "#15803D" : (q.crust || "#B45309");
+
+    paths += `
+      <g class="pie-slice" data-idx="${i}" transform="translate(${dx}, ${dy})" style="${interactive ? "" : "pointer-events:none;"}">
+        <path d="M ${cx} ${cy} L ${ox1} ${oy1} A ${rOuter} ${rOuter} 0 0 1 ${ox2} ${oy2} Z"
+              fill="${fillCrust}" stroke="#FFF8EB" stroke-width="3" />
+        <path d="M ${cx} ${cy} L ${ix1} ${iy1} A ${rInner} ${rInner} 0 0 1 ${ix2} ${iy2} Z"
+              fill="${fillMain}" stroke="#FFF8EB" stroke-width="2.5" />
+        ${picked
+          ? `<text x="${tx}" y="${Number(ty) + 6}" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">✓</text>`
+          : `<circle cx="${tx}" cy="${ty}" r="5.5" fill="${q.topping || '#FFF'}" opacity="0.85" />`
+        }
+      </g>
+    `;
+  }
+  return `<svg class="fraction-svg" viewBox="0 0 200 200">${paths}</svg>`;
+}
+
+function renderFracStage(q, interactive) {
+  const stage = document.getElementById("table-stage");
+  const pickedCount = round.pickedIndices.size;
+
+  let visualHtml = "";
+  if (q.shape === "pie") {
+    visualHtml = buildPieSVG(q, interactive);
+  } else {
+    let blocks = "";
+    for (let i = 0; i < q.total; i++) {
+      const picked = round.pickedIndices.has(i);
+      blocks += `
+        <div class="bar-piece ${picked ? "picked" : ""}" data-idx="${i}" style="${interactive ? "" : "pointer-events:none;"}">
+          ${picked ? "✅" : q.emoji}
+        </div>
+      `;
+    }
+    visualHtml = `<div class="bar-wrap">${blocks}</div>`;
+  }
+
+  stage.innerHTML = `
+    <div class="wood-sign">${q.emoji} ${q.food} (${q.total} bagian)</div>
+    ${visualHtml}
+    <div class="picked-counter">Diambil: ${pickedCount} dari ${q.total} bagian</div>
+  `;
+
+  if (interactive) {
+    stage.querySelectorAll("[data-idx]").forEach(el => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.idx);
+        if (round.pickedIndices.has(idx)) round.pickedIndices.delete(idx);
+        else round.pickedIndices.add(idx);
+        playTone("pop");
+        renderFracStage(q, true);
+      });
+    });
+  }
+}
+
+function renderFracStep1(q) {
+  renderFracStage(q, true);
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 1 dari 2 • Ambil Potongan Pesanan</div>
+    <div class="tray-hint" style="font-size:14px;padding:8px 0;">
+      👆 Sentuh potongan <b>${q.food}</b> di meja kayu sampai warna hijau sesuai pesanan pembeli!
+    </div>
+    <button id="btn-check" class="btn btn-blue">📦 Bungkus Potongan!</button>
+  `;
+
+  document.getElementById("btn-check").onclick = () => {
+    const count = round.pickedIndices.size;
+    state.totalChecks++;
+    if (count === q.take) {
+      state.correctChecks++;
+      playTone("good");
+      bounceAvatar();
+      showFeedback(`Pas banget! ${q.take} bagian sudah masuk kotak. Sekarang tulis nota pecahannya!`, "good");
+      renderFracStep2(q);
+    } else if (count < q.take) {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback(`Masih kurang nih! Baru kamu ambil ${count} bagian, padahal pembeli minta ${q.take} bagian. Ketuk lagi ya!`);
+    } else {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback(`Wah kebanyakan! Kamu ambil ${count} bagian, padahal pembeli cuma minta ${q.take}. Ketuk potongan hijau untuk mengembalikannya.`);
+    }
+  };
+}
+
+function renderFracStep2(q) {
+  round.step = 2;
+  round.slots = {};
+  renderFracStage(q, false);
+
+  const choices = makeChoices(
+    [q.take, q.total],
+    [q.total - q.take, q.total + 1, q.take + 1, q.total + q.take]
+  );
+
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = `
+    <div class="step-pill">Langkah 2 dari 2 • Tulis Nota Pecahan</div>
+    <div class="frac-nota">
+      <div class="frac-row">
+        <div class="drop-slot orange-slot" data-slot="num">?</div>
+        <div class="slot-label orange" style="text-align:left;width:118px;">← Bagian yang dibeli</div>
+      </div>
+      <div class="frac-line"></div>
+      <div class="frac-row">
+        <div class="drop-slot blue-slot" data-slot="den">?</div>
+        <div class="slot-label blue" style="text-align:left;width:118px;">← Semua potongan</div>
+      </div>
+    </div>
+    <div class="tray-hint">👆 Geser (drag) atau ketuk angka ke kotak atas & bawah:</div>
+    <div class="card-tray">
+      ${choices.map(n => `<div class="drag-card" data-val="${n}">${n}</div>`).join("")}
+    </div>
+    <button id="btn-check" class="btn btn-green">💰 Serahkan Nota & Terima Bayaran!</button>
+  `;
+
+  bindDragAndTap();
+
+  document.getElementById("btn-check").onclick = () => {
+    const num = round.slots.num;
+    const den = round.slots.den;
+    if (!num || !den) {
+      playTone("oops");
+      triggerShake();
+      showFeedback("Isi kotak atas (yang dibeli) dan kotak bawah (semua potongan) dulu ya!");
+      return;
+    }
+    state.totalChecks++;
+    if (num === q.take && den === q.total) {
+      state.correctChecks++;
+      finishCurrentQuestion("frac");
+    } else if (num === q.total && den === q.take) {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback("Ups, kebalik nih! Angka ATAS itu bagian yang dibeli, angka BAWAH itu semua potongannya. Tukar yuk!");
+    } else {
+      round.mistakesOnCurrent++;
+      state.streak = 0;
+      updateHUD();
+      playTone("oops");
+      triggerShake();
+      showFeedback(`Cek gambar hijau di meja: yang dibeli ada ${q.take} (kotak atas) dari seluruhnya ${q.total} potongan (kotak bawah).`);
+    }
+  };
+}
+
+function finishCurrentQuestion(type) {
+  const reward = round.mistakesOnCurrent === 0 ? 100 : (round.mistakesOnCurrent === 1 ? 75 : 50);
+  round.earned += reward;
+  state.coins += reward;
+  state.totalOrders += 1;
+  if (round.mistakesOnCurrent === 0) state.streak += 1;
+  if (type === "mul") state.mulSolved += 1;
+  if (type === "frac") state.fracSolved += 1;
+
+  if (state.coins >= CONFIG.passCoins && !state.passedAt) {
+    state.passedAt = new Date().toISOString();
+  }
+  saveState();
+  updateHUD();
+
+  playTone("good");
+  bounceAvatar();
+  spawnFloatingCoin(reward);
+  showFeedback(`🎉 Pembeli senang banget! Kamu dapat +${reward} Koin!`, "good");
+
+  const btn = document.getElementById("btn-check");
+  if (btn) btn.disabled = true;
+
+  setTimeout(() => {
+    round.idx++;
+    if (round.idx < round.questions.length) loadQuestion();
+    else showSummary();
+  }, 1100);
+}
+
+/* =========================================================
+   DRAG-AND-DROP + TAP FALLBACK (Smooth di HP, Tablet, Desktop)
+========================================================= */
+function bindDragAndTap(onUpdate) {
+  const ws = document.getElementById("workspace");
+  const slots = () => [...ws.querySelectorAll(".drop-slot[data-slot]")];
+
+  function setSlotValue(slotEl, val) {
+    const key = slotEl.dataset.slot;
+    round.slots[key] = Number(val);
+    slotEl.textContent = val;
+    slotEl.classList.add("filled");
+    playTone("pop");
+    if (onUpdate) onUpdate();
+  }
+
+  function clearSlot(slotEl) {
+    const key = slotEl.dataset.slot;
+    if (round.slots[key] == null) return;
+    delete round.slots[key];
+    slotEl.textContent = "?";
+    slotEl.classList.remove("filled");
+    playTone("pop");
+    if (onUpdate) onUpdate();
+  }
+
+  slots().forEach(s => s.addEventListener("click", () => clearSlot(s)));
+
+  ws.querySelectorAll(".drag-card").forEach(card => {
+    card.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const val = Number(card.dataset.val);
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let isDragging = false;
+      let ghost = null;
+      let hoveredSlot = null;
+
+      function onMove(ev) {
+        const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+        if (!isDragging && dist > 8) {
+          isDragging = true;
+          ghost = document.createElement("div");
+          ghost.className = "drag-ghost";
+          ghost.textContent = val;
+          document.body.appendChild(ghost);
+        }
+        if (isDragging && ghost) {
+          ghost.style.left = `${ev.clientX}px`;
+          ghost.style.top = `${ev.clientY}px`;
+          const els = document.elementsFromPoint(ev.clientX, ev.clientY);
+          const found = els.find(el => el.classList && el.classList.contains("drop-slot") && el.dataset.slot);
+          if (hoveredSlot && hoveredSlot !== found) hoveredSlot.classList.remove("active-hover");
+          hoveredSlot = found || null;
+          if (hoveredSlot) hoveredSlot.classList.add("active-hover");
+        }
+      }
+
+      function onUp() {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+
+        if (hoveredSlot) hoveredSlot.classList.remove("active-hover");
+        if (ghost) ghost.remove();
+
+        if (isDragging) {
+          if (hoveredSlot) setSlotValue(hoveredSlot, val);
+        } else {
+          const all = slots();
+          const empty = all.find(s => round.slots[s.dataset.slot] == null);
+          const target = empty || all[all.length - 1];
+          if (target) setSlotValue(target, val);
+        }
+      }
+
+      window.addEventListener("pointermove", onMove, { passive: false });
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
+  });
+}
+
+/* =========================================================
+   SUMMARY & CERTIFICATE
+========================================================= */
+function showSummary() {
+  const passed = state.coins >= CONFIG.passCoins;
+  const rank = getMyRank();
+
+  document.getElementById("summary-earned").textContent = `+${round.earned} Koin`;
+  document.getElementById("summary-detail").textContent =
+    `Total Tabungan: ${state.coins.toLocaleString("id-ID")} Koin • Peringkat #${rank}`;
+
+  const banner = document.getElementById("goal-banner");
+  if (passed) {
+    banner.style.background = "#DCFCE7";
+    banner.style.borderColor = "#22C55E";
+    banner.style.color = "#166534";
+    banner.textContent = "🏆 YEAY! Kamu tembus Peringkat #2! Struk Lulus Remedial sudah terbuka!";
+    document.getElementById("btn-summary-cert").style.display = "inline-flex";
+    playTone("win");
+    launchConfetti();
+  } else {
+    const need = CONFIG.passCoins - state.coins;
+    banner.style.background = "#FFF7ED";
+    banner.style.borderColor = "#FB923C";
+    banner.style.color = "#9A3412";
+    banner.textContent = `🔥 Semangat! Kurang ${need.toLocaleString("id-ID")} koin lagi untuk salip Peringkat #2 & buka Struk Lulus!`;
+    document.getElementById("btn-summary-cert").style.display = "none";
+  }
+
+  updateGoalBars();
+  renderLeaderboard("summary-leaderboard");
+  showScreen("screen-summary");
+}
+
+function showCertificate() {
+  const rank = getMyRank();
+  const acc = state.totalChecks > 0
+    ? Math.round((state.correctChecks / state.totalChecks) * 100)
+    : 100;
+
+  const dt = state.passedAt ? new Date(state.passedAt) : new Date();
+  const formattedDate = dt.toLocaleDateString("id-ID", {
+    day: "numeric", month: "long", year: "numeric"
+  });
+  const formattedTime = dt.toLocaleTimeString("id-ID", {
+    hour: "2-digit", minute: "2-digit"
+  });
+
+  const codeBase =
+    (state.name.slice(0, 3).toUpperCase().replace(/[^A-Z]/g, "X") || "SIS") +
+    String(state.totalOrders).padStart(2, "0") +
+    String(dt.getMinutes()).padStart(2, "0");
+
+  document.getElementById("cert-student").textContent = state.name;
+  document.getElementById("cert-rank").textContent =
+    `🥈 Peringkat #${rank} Juragan Hebat • 🪙 ${state.coins.toLocaleString("id-ID")} Koin`;
+  document.getElementById("cert-orders").textContent = state.totalOrders;
+  document.getElementById("cert-acc").textContent = `${acc}%`;
+  document.getElementById("cert-mul").textContent = state.mulSolved;
+  document.getElementById("cert-frac").textContent = state.fracSolved;
+  document.getElementById("cert-meta").innerHTML =
+    `Selesai: ${formattedDate}, pukul ${formattedTime}<br>Kode Verifikasi: <b>JP-${codeBase}</b>`;
+  document.getElementById("cert-ss-note").textContent =
+    `📸 Screenshot layar ini & kirim ke WhatsApp ${CONFIG.teacherName}!`;
+
+  showScreen("screen-cert");
+  playTone("win");
+  launchConfetti();
+}
+
+/* =========================================================
+   CONFETTI CANVAS
+========================================================= */
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ["#FF7A00", "#22C55E", "#2589F5", "#F59E0B", "#EC4899"];
+  const pieces = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 8 + Math.random() * 6,
+    h: 6 + Math.random() * 5,
+    vy: 2.8 + Math.random() * 3.8,
+    vx: (Math.random() - 0.5) * 2.8,
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 0.22,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frames = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 115) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+/* =========================================================
+   EVENT LISTENERS & INIT
+========================================================= */
+document.getElementById("btn-start").addEventListener("click", startRound);
+document.getElementById("btn-next-round").addEventListener("click", startRound);
+document.getElementById("btn-view-cert").addEventListener("click", showCertificate);
+document.getElementById("btn-summary-cert").addEventListener("click", showCertificate);
+document.getElementById("btn-cert-playmore").addEventListener("click", startRound);
+
+document.getElementById("btn-speak").addEventListener("click", () => {
+  const q = round.questions[round.idx];
+  if (q) speakText(q.story);
+});
+
+document.getElementById("btn-home").addEventListener("click", () => {
+  updateHomeUI();
+  showScreen("screen-home");
+});
+
+document.getElementById("btn-mute").addEventListener("click", () => {
+  state.muted = !state.muted;
+  saveState();
+  document.getElementById("btn-mute").textContent = state.muted ? "🔇" : "🔊";
+});
+
+// Custom Modal untuk Ganti Nama
+const modalSwitch = document.getElementById("modal-switch");
+document.getElementById("btn-switch-user").addEventListener("click", () => {
+  modalSwitch.classList.add("open");
+});
+document.getElementById("btn-modal-cancel").addEventListener("click", () => {
+  modalSwitch.classList.remove("open");
+});
+document.getElementById("btn-modal-confirm").addEventListener("click", () => {
+  modalSwitch.classList.remove("open");
+  state = {
+    name: "", coins: 0, totalOrders: 0, mulSolved: 0, fracSolved: 0,
+    totalChecks: 0, correctChecks: 0, passedAt: null, muted: state.muted, streak: 0
+  };
+  saveState();
+  document.getElementById("student-name").value = "";
+  updateHomeUI();
+});
+
+// Init
+loadState();
+document.getElementById("btn-mute").textContent = state.muted ? "🔇" : "🔊";
+updateHomeUI();
+</script>
+</body>
+</html>
